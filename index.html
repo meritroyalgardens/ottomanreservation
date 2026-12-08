@@ -344,6 +344,14 @@ textarea{resize:vertical}
 .live-marker small{max-width:130px;white-space:normal}
 
 
+/* KOMPAKT MASA BALONCUKLARI */
+.live-marker{min-width:0!important;width:auto;height:auto!important;max-width:116px;padding:4px 7px!important;border:1.5px solid #fff!important;border-radius:9px!important;font-size:10px!important;line-height:1.05!important;white-space:normal!important;text-align:center;box-shadow:0 1px 5px #0005!important}
+.live-marker-name{display:block;font-size:10px;font-weight:900;line-height:1.1;white-space:nowrap}
+.live-marker small{display:block;margin-top:2px;font-size:8px!important;font-weight:700;line-height:1.05;white-space:nowrap;max-width:102px;overflow:hidden;text-overflow:ellipsis}
+.live-marker .live-marker-guests{font-size:7px!important;font-weight:600;max-width:102px}
+.live-marker.selected{outline:2px solid #f2d28f!important;outline-offset:1px}
+@media(max-width:760px){.live-marker{max-width:94px;padding:3px 5px!important;border-radius:7px!important}.live-marker-name{font-size:9px}.live-marker small{font-size:7px!important;max-width:84px}.live-marker .live-marker-guests{font-size:6px!important;max-width:84px}}
+
 /* MOBIL DUZEN: zoom kontrolleri ekran disina tasmasin */
 .live-toolbar,.live-zoom,.live-full-controls{box-sizing:border-box;min-width:0;max-width:100%}
 .live-zoom{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin-left:auto;min-width:0}
@@ -758,7 +766,6 @@ textarea{resize:vertical}
     <div class="live-panel">
       <div class="live-tabs" id="liveTabs">
         <button class="live-tab active" data-live-view="p1">Panoramik 1</button>
-        <button class="live-tab" data-live-view="p2">Panoramik 2</button>
         <button class="live-tab" data-live-view="a1">Açı 1</button>
         <button class="live-tab" data-live-view="a2">Açı 2</button>
       </div>
@@ -783,7 +790,7 @@ textarea{resize:vertical}
           <div class="live-field"><label>Masa numarası / adı</label><input id="liveTableName" maxlength="24" placeholder="M 01"></div>
           <div class="live-field"><label>Kapasite (PAX)</label><select id="liveTablePax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option></select></div>
           <button class="btn btn-primary btn-block" id="liveSaveTable">Masa bilgilerini kaydet</button>
-          <div class="live-field"><label>Aynı masayı başka görünümde göster</label><select id="liveTarget"><option value="p1">Panoramik 1</option><option value="p2">Panoramik 2</option><option value="a1">Açı 1</option><option value="a2">Açı 2</option></select></div>
+          <div class="live-field"><label>Aynı masayı başka görünümde göster</label><select id="liveTarget"><option value="p1">Panoramik 1</option><option value="a1">Açı 1</option><option value="a2">Açı 2</option></select></div>
           <button class="btn btn-outline btn-block" id="liveAddPosition">Bu görünüme ekle</button>
           <button class="btn btn-danger btn-block" id="liveDeleteTable" style="margin-top:8px">Masayı tamamen sil</button>
         </div>
@@ -1952,8 +1959,8 @@ $('exportReport').onclick=async()=>{
 
 
 /* CANLI GORUNUM / SUPABASE MASA MODULU */
-const LIVE_PHOTOS={p1:'./assets/panoramik-1.jpeg',p2:'./assets/panoramik-2.jpeg',a1:'./assets/aci-1.jpeg',a2:'./assets/aci-2.jpeg'};
-const LIVE_VIEW_LABELS={p1:'Panoramik 1',p2:'Panoramik 2',a1:'Açı 1',a2:'Açı 2'};
+const LIVE_PHOTOS={p1:'./assets/panoramik-1.jpeg',a1:'./assets/aci-1.jpeg',a2:'./assets/aci-2.jpeg'};
+const LIVE_VIEW_LABELS={p1:'Panoramik 1',a1:'Açı 1',a2:'Açı 2'};
 let liveChan=null,liveTables=[],livePositions=[],liveAssignments=[],liveAllocations=[],liveReservations=[],liveView='p1',liveSelected=null,liveSetupMode=false,liveDragging=null,liveZoom=1,livePan={x:0,y:0},livePanStart=null,liveLoaded=false;
 let liveCurrentReservation=null;
 let livePendingAllocations={};
@@ -2049,7 +2056,8 @@ function renderLive(){
     const state=occupancyLabel?(used>=Number(t.capacity)?'full':used>0?'partial':''):'';
     const b=document.createElement('button');b.type='button';b.className='live-marker '+state+(liveSelected===t.id?' selected':'');
     b.style.left=p.x+'%';b.style.top=p.y+'%';b.dataset.tableId=t.id;
-    b.innerHTML=liveEsc(t.name)+(occupancyLabel?`<small>${occupancyLabel}</small>`:assigned.length?`<small>${assigned.length} rezervasyon</small>`:`<small>${Number(t.capacity)} PAX</small>`)+(assigned.length?`<small>${assigned.map(r=>liveEsc(r.first_name+' '+r.last_name)).join(' / ')}</small>`:'');
+    const guestNames=assigned.map(r=>liveEsc((r.first_name||'')+' '+(r.last_name||''))).filter(Boolean).join(', ');
+    b.innerHTML=`<span class="live-marker-name">${liveEsc(t.name)}</span><small>${occupancyLabel?`${used}/${Number(t.capacity)} · ${Math.max(0,Number(t.capacity)-used)} boş`:`${Number(t.capacity)} PAX`}</small>`+(guestNames?`<small class="live-marker-guests">${guestNames}</small>`:'');
     b.title=`${t.name} · ${t.capacity} PAX`+(occupancyLabel?' · '+occupancyLabel:assigned.length?` · ${assigned.length} rezervasyon`:' · Boş masa')+(assigned.length?' · '+assigned.map(r=>r.first_name+' '+r.last_name).join(', '):'');
     $('liveMarkers').appendChild(b);
   });
@@ -2097,9 +2105,10 @@ function liveSelectTable(id){
   liveSelected=id;
   if(liveSetupMode){renderLive();return;}
   if(!liveCurrentReservation){toast('Önce eşleştirilecek rezervasyonu seçin.');return;}
-  const existing=liveAssignments.some(a=>a.reservation_id===liveCurrentReservation&&a.table_id===id);
   const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;
-  const selectedIds=liveAssignments.filter(a=>a.reservation_id===r.id).map(a=>a.table_id);
+  // Seçimler yalnızca bellekte birikir; tek seferde Kaydet ile Supabase'e yazılır.
+  const selectedIds=livePendingTableIds.slice();
+  const existing=selectedIds.includes(id);
   const next=existing?selectedIds.filter(x=>x!==id):[...selectedIds,id];
   const pax=next.reduce((n,tid)=>n+(Number(liveTables.find(t=>t.id===tid)?.capacity)||0),0);
   const shortage=(Number(r.guests)||0)-pax;
