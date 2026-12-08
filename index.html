@@ -2239,7 +2239,7 @@ async function saveLiveAssignment(){
   if(error){toast('Masa eşleştirmesi kaydedilemedi: '+error.message);return;}
   const [{data:links,error:readError},{data:allocs,error:allocError}]=await Promise.all([sb.from('reservation_tables').select('*'),sb.from('reservation_table_allocations').select('*')]);
   if(!readError)liveAssignments=links||[];if(!allocError)liveAllocations=allocs||[];
-  livePendingTableIds=ids;renderLive();toast('Masa eşleştirmesi ve kişi dağılımı kaydedildi.');
+  livePendingTableIds=ids;renderLive();toast('Masa eşleştirmesi yapılmıştır.');
   if(!$('vList').classList.contains('hidden'))drawDay();
 }
 async function openLiveAssignment(resId){
