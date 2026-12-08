@@ -397,11 +397,12 @@ textarea{resize:vertical}
 .live-reservation-card .lr-actions button{flex:1;min-width:0;}
 
 /* MASA ESLESTIRME POP-UP */
-.assign-popup-back{position:fixed;inset:0;z-index:12100;background:#101b2dcc;display:flex;align-items:center;justify-content:center;padding:16px;}
-.assign-popup-card{width:min(360px,100%);background:#fff;border-radius:16px;padding:20px 18px;text-align:center;box-shadow:0 18px 60px #0005;}
-.assign-popup-icon{width:44px;height:44px;margin:0 auto 10px;border-radius:999px;background:#E5F5EC;color:var(--green);display:grid;place-items:center;font-size:22px;font-weight:900;}
+.assign-popup-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;background:rgba(16,27,45,.72)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;}
+.assign-popup-overlay.hidden{display:none!important;}
+.assign-popup-card{width:min(350px,100%);background:#fff;border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.assign-popup-icon{width:46px;height:46px;margin:0 auto 10px;border-radius:999px;background:#E5F5EC;color:var(--green);display:grid;place-items:center;font-size:22px;font-weight:900;}
 .assign-popup-card h4{margin:0 0 6px;font-size:16px;color:var(--navy);}
-.assign-popup-card p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.45;}
+.assign-popup-card p{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.45;}
 
 /* APPLE / IOS TARIH & SAAT KUTULARI DUZELTMESI */
 #vForm .form-grid{
@@ -927,10 +928,9 @@ textarea{resize:vertical}
 </main>
 
 
-<div id="assignPopupModal" class="assign-popup-back hidden" role="dialog" aria-modal="true" aria-labelledby="assignPopupTitle">
+<div id="assignPopupModal" class="assign-popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="assignPopupText">
   <div class="assign-popup-card">
     <div class="assign-popup-icon">✓</div>
-    <h4 id="assignPopupTitle">Bilgilendirme</h4>
     <p id="assignPopupText">Masa eşleştirmesi yapılmıştır.</p>
     <button type="button" class="btn btn-primary btn-block" id="assignPopupClose">Tamam</button>
   </div>
@@ -974,11 +974,14 @@ function toast(message){
   setTimeout(()=>d.remove(),4500);
 }
 function showAssignPopup(message){
+  const el=$('assignPopupModal');
+  if(!el)return;
   $('assignPopupText').textContent=message||'Masa eşleştirmesi yapılmıştır.';
-  $('assignPopupModal').classList.remove('hidden');
+  el.classList.remove('hidden');
 }
 function closeAssignPopup(){
-  $('assignPopupModal').classList.add('hidden');
+  const el=$('assignPopupModal');
+  if(el)el.classList.add('hidden');
 }
 $('assignPopupClose').onclick=closeAssignPopup;
 $('assignPopupModal').addEventListener('click',e=>{if(e.target===$('assignPopupModal'))closeAssignPopup();});
@@ -2145,9 +2148,11 @@ function renderLiveAllocationEditor(){
   const r=liveReservations.find(x=>x.id===liveCurrentReservation);const ids=livePendingTableIds||[];
   if(!r||!ids.length){panel.innerHTML='<div class="empty">Kişi dağılımını görmek için rezervasyon seçip fotoğraf üzerinden masa seçin.</div>';return;}
   const capTotal=ids.reduce((n,id)=>n+(Number(liveTables.find(t=>t.id===id)?.capacity)||0),0);
-  const target=Math.min(Number(r.guests)||0,capTotal);
+  const resGuests=Number(r.guests)||0;
   const assigned=liveAllocationTotal(livePendingAllocations);
-  panel.innerHTML='<b style="font-size:12px">Masalara kişi dağılımı</b>'+ids.map(id=>{const t=liveTables.find(x=>x.id===id);const cap=Number(t?.capacity)||0;const pax=Number(livePendingAllocations[id])||0;return `<div class="live-allocation-row"><span><b>${liveEsc(t?.name||'Masa')}</b><small>Kapasite ${cap} · Boş ${Math.max(0,cap-pax)}</small></span><input type="number" min="0" max="${cap}" step="1" value="${pax}" data-alloc-table="${id}" aria-label="${liveEsc(t?.name||'Masa')} kişi sayısı"><span>${pax}/${cap} PAX</span></div>`;}).join('')+`<div class="live-allocation-total">Dağıtılan: ${assigned} / ${Number(r.guests)||0} kişi · Toplam kapasite: ${capTotal} · Boş koltuk: ${Math.max(0,capTotal-assigned)}${capTotal<Number(r.guests||0)?` · Açık: ${Number(r.guests)-capTotal}`:''}</div>`;
+  const emptySeats=Math.max(0,capTotal-assigned);
+  const showEmptySeats=emptySeats>0&&resGuests!==capTotal;
+  panel.innerHTML='<b style="font-size:12px">Masalara kişi dağılımı</b>'+ids.map(id=>{const t=liveTables.find(x=>x.id===id);const cap=Number(t?.capacity)||0;const pax=Number(livePendingAllocations[id])||0;const tableEmpty=Math.max(0,cap-pax);const tableEmptyText=tableEmpty>0&&resGuests!==capTotal?` · Boş ${tableEmpty}`:'';return `<div class="live-allocation-row"><span><b>${liveEsc(t?.name||'Masa')}</b><small>Kapasite ${cap}${tableEmptyText}</small></span><input type="number" min="0" max="${cap}" step="1" value="${pax}" data-alloc-table="${id}" aria-label="${liveEsc(t?.name||'Masa')} kişi sayısı"><span>${pax}/${cap} PAX</span></div>`;}).join('')+`<div class="live-allocation-total">Dağıtılan: ${assigned} / ${resGuests} kişi · Toplam kapasite: ${capTotal}${showEmptySeats?` · Boş koltuk: ${emptySeats}`:''}${capTotal<resGuests?` · Açık: ${resGuests-capTotal}`:''}</div>`;
   panel.querySelectorAll('[data-alloc-table]').forEach(input=>input.addEventListener('change',()=>{
     const id=input.dataset.allocTable;const t=liveTables.find(x=>x.id===id);let value=Math.max(0,Math.min(Number(t?.capacity)||0,Math.floor(Number(input.value)||0)));
     const other=Object.entries(livePendingAllocations).filter(([k])=>k!==id).reduce((n,[,v])=>n+(Number(v)||0),0);
@@ -2183,14 +2188,16 @@ function renderLive(){
         const linkedIds=liveAssignments.filter(a=>a.reservation_id===selectedRes.id).map(a=>a.table_id).sort((a,b)=>String(liveTables.find(x=>x.id===a)?.name||'').localeCompare(String(liveTables.find(x=>x.id===b)?.name||'')));
         const auto=liveAutoAllocation(selectedRes,linkedIds);
         used=livePendingTableIds.includes(t.id)?(Number(livePendingAllocations[t.id])||0):(saved===null?(Number(auto[t.id])||0):saved);
-        occupancyLabel=`${used}/${Number(t.capacity)} PAX · ${Math.max(0,Number(t.capacity)-used)} boş`;
+        const freeSeats=Math.max(0,Number(t.capacity)-used);
+        const matchesRes=linkedIds.length===1&&(Number(selectedRes.guests)||0)===Number(t.capacity);
+        occupancyLabel=freeSeats>0&&!matchesRes?`${used}/${Number(t.capacity)} · ${freeSeats} boş`:`${used}/${Number(t.capacity)} PAX`;
       }
     }
     const state=occupancyLabel?(used>=Number(t.capacity)?'full':used>0?'partial':''):'';
     const b=document.createElement('button');b.type='button';b.className='live-marker '+state+(assigned.length?' assigned':'')+(liveSelected===t.id?' selected':'');
     b.style.left=p.x+'%';b.style.top=p.y+'%';b.dataset.tableId=t.id;
     const guestNames=assigned.map(r=>liveEsc((r.first_name||'')+' '+(r.last_name||''))).filter(Boolean).join(', ');
-    b.innerHTML=`<span class="live-marker-name">${liveEsc(t.name)}</span><small>${occupancyLabel?`${used}/${Number(t.capacity)} · ${Math.max(0,Number(t.capacity)-used)} boş`:`${Number(t.capacity)} PAX`}</small>`+(guestNames?`<small class="live-marker-guests">${guestNames}</small>`:'');
+    b.innerHTML=`<span class="live-marker-name">${liveEsc(t.name)}</span><small>${occupancyLabel?occupancyLabel:`${Number(t.capacity)} PAX`}</small>`+(guestNames?`<small class="live-marker-guests">${guestNames}</small>`:'');
     b.title=`${t.name} · ${t.capacity} PAX`+(occupancyLabel?' · '+occupancyLabel:assigned.length?` · ${assigned.length} rezervasyon`:' · Boş masa')+(assigned.length?' · '+assigned.map(r=>r.first_name+' '+r.last_name).join(', '):'');
     $('liveMarkers').appendChild(b);
   });
