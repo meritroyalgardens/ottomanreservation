@@ -375,6 +375,24 @@ textarea{resize:vertical}
   .live-full-controls button{font-size:13px}
 }
 
+
+/* MOBIL TARIH ALANI: tarih girdisini satira sigdir */
+@media(max-width:760px){
+  #liveDateTools{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:7px!important;align-items:center!important;width:100%!important;min-width:0!important;}
+  #liveDateTools>label{font-size:12px;white-space:nowrap;}
+  #liveDateTools #liveDate{display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:40px;box-sizing:border-box!important;padding:0 7px;font-size:14px;}
+  #liveDateTools #panZoom{grid-column:1/-1!important;min-width:0!important;}
+}
+/* Atanmis masalar doluluk oranindan bagimsiz kirmizi */
+.live-marker.assigned{background:#c34242!important;color:#fff!important;border-color:#fff!important;}
+.live-marker.assigned.partial,.live-marker.assigned.full{background:#c34242!important;}
+/* Tam ekranda zoom tuslari yerine salon gecisleri */
+.live-full-controls{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.live-stage-wrap.is-fullscreen .live-full-controls{display:grid;}
+.live-full-controls .live-full-view{min-width:0;width:100%;padding:11px 5px;font-size:13px;border:1px solid #ffffff55;border-radius:10px;background:#fff;color:#17243b;font-weight:850;white-space:nowrap;}
+.live-full-controls .live-full-view.active{background:#c89b4b;color:#111;border-color:#c89b4b;}
+@media(max-width:380px){.live-full-controls{left:7px;right:7px;gap:5px}.live-full-controls .live-full-view{font-size:11px;padding:10px 2px}}
+
 </style>
 </head>
 
@@ -765,9 +783,10 @@ textarea{resize:vertical}
   <div class="live-layout">
     <div class="live-panel">
       <div class="live-tabs" id="liveTabs">
-        <button class="live-tab active" data-live-view="p1">Panoramik 1</button>
-        <button class="live-tab" data-live-view="a1">Açı 1</button>
+        <button class="live-tab active" data-live-view="a1">Açı 1</button>
         <button class="live-tab" data-live-view="a2">Açı 2</button>
+        <button class="live-tab" data-live-view="a3">Açı 3</button>
+        <button class="live-tab" data-live-view="a4">Açı 4</button>
       </div>
       <div class="live-toolbar" id="liveSetupTools">
         <button class="btn btn-gold" id="liveAddTable">＋ Masa Ekle</button>
@@ -778,8 +797,8 @@ textarea{resize:vertical}
         <label style="margin:0">Tarih</label><input id="liveDate" type="date" style="width:auto;min-width:145px">
         <div class="live-zoom" id="panZoom"><button type="button" id="zoomOut">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset" title="Yakınlaştırmayı sıfırla" aria-label="Yakınlaştırmayı sıfırla">100%</button><button type="button" class="live-fullscreen-btn" id="liveFullscreen">⛶ Büyüt</button></div>
       </div>
-      <div class="live-stage-wrap" id="liveStageWrap"><button type="button" class="live-fullscreen-close" id="liveFullscreenClose">✕ Kapat</button><div class="live-full-controls"><button type="button" id="liveFullZoomOut">−</button><button type="button" id="liveFullZoomReset">100%</button><button type="button" id="liveFullZoomIn">＋</button></div><div class="live-stage" id="liveStage"><img id="livePhoto" alt="Salon masa yerleşimi"><div class="live-markers" id="liveMarkers"></div></div></div>
-      <div class="live-help" id="liveHint">Panoramik görsellerde yakınlaştırmak için tekerleği veya + / − düğmelerini kullanın. Yakınlaştırınca fotoğrafı sürükleyebilirsiniz.</div>
+      <div class="live-stage-wrap" id="liveStageWrap"><button type="button" class="live-fullscreen-close" id="liveFullscreenClose">✕ Kapat</button><div class="live-full-controls" id="liveFullControls"><button type="button" class="live-full-view active" data-live-view="a1">Açı 1</button><button type="button" class="live-full-view" data-live-view="a2">Açı 2</button><button type="button" class="live-full-view" data-live-view="a3">Açı 3</button><button type="button" class="live-full-view" data-live-view="a4">Açı 4</button></div><div class="live-stage" id="liveStage"><img id="livePhoto" alt="Salon masa yerleşimi"><div class="live-markers" id="liveMarkers"></div></div></div>
+      <div class="live-help" id="liveHint">Yakınlaştırmak için + / − düğmelerini kullanın. Fotoğrafı büyüttüğünüzde sürükleyerek salonun farklı bölümlerini görebilirsiniz.</div>
       <div class="live-list" id="liveTableList"></div>
     </div>
     <aside class="live-side">
@@ -790,7 +809,7 @@ textarea{resize:vertical}
           <div class="live-field"><label>Masa numarası / adı</label><input id="liveTableName" maxlength="24" placeholder="M 01"></div>
           <div class="live-field"><label>Kapasite (PAX)</label><select id="liveTablePax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option></select></div>
           <button class="btn btn-primary btn-block" id="liveSaveTable">Masa bilgilerini kaydet</button>
-          <div class="live-field"><label>Aynı masayı başka görünümde göster</label><select id="liveTarget"><option value="p1">Panoramik 1</option><option value="a1">Açı 1</option><option value="a2">Açı 2</option></select></div>
+          <div class="live-field"><label>Aynı masayı başka görünümde göster</label><select id="liveTarget"><option value="a1">Açı 1</option><option value="a2">Açı 2</option><option value="a3">Açı 3</option><option value="a4">Açı 4</option></select></div>
           <button class="btn btn-outline btn-block" id="liveAddPosition">Bu görünüme ekle</button>
           <button class="btn btn-danger btn-block" id="liveDeleteTable" style="margin-top:8px">Masayı tamamen sil</button>
         </div>
@@ -1959,9 +1978,9 @@ $('exportReport').onclick=async()=>{
 
 
 /* CANLI GORUNUM / SUPABASE MASA MODULU */
-const LIVE_PHOTOS={p1:'./assets/panoramik-1.jpeg',a1:'./assets/aci-1.jpeg',a2:'./assets/aci-2.jpeg'};
-const LIVE_VIEW_LABELS={p1:'Panoramik 1',a1:'Açı 1',a2:'Açı 2'};
-let liveChan=null,liveTables=[],livePositions=[],liveAssignments=[],liveAllocations=[],liveReservations=[],liveView='p1',liveSelected=null,liveSetupMode=false,liveDragging=null,liveZoom=1,livePan={x:0,y:0},livePanStart=null,liveLoaded=false;
+const LIVE_PHOTOS={a1:'./assets/aci-1.jpeg',a2:'./assets/aci-2.jpeg',a3:'./assets/aci-3.jpeg',a4:'./assets/aci-4.jpeg'};
+const LIVE_VIEW_LABELS={a1:'Açı 1',a2:'Açı 2',a3:'Açı 3',a4:'Açı 4'};
+let liveChan=null,liveTables=[],livePositions=[],liveAssignments=[],liveAllocations=[],liveReservations=[],liveView='a1',liveSelected=null,liveSetupMode=false,liveDragging=null,liveZoom=1,livePan={x:0,y:0},livePanStart=null,liveLoaded=false;
 let liveCurrentReservation=null;
 let livePendingAllocations={};
 function liveEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2054,7 +2073,7 @@ function renderLive(){
       }
     }
     const state=occupancyLabel?(used>=Number(t.capacity)?'full':used>0?'partial':''):'';
-    const b=document.createElement('button');b.type='button';b.className='live-marker '+state+(liveSelected===t.id?' selected':'');
+    const b=document.createElement('button');b.type='button';b.className='live-marker '+state+(assigned.length?' assigned':'')+(liveSelected===t.id?' selected':'');
     b.style.left=p.x+'%';b.style.top=p.y+'%';b.dataset.tableId=t.id;
     const guestNames=assigned.map(r=>liveEsc((r.first_name||'')+' '+(r.last_name||''))).filter(Boolean).join(', ');
     b.innerHTML=`<span class="live-marker-name">${liveEsc(t.name)}</span><small>${occupancyLabel?`${used}/${Number(t.capacity)} · ${Math.max(0,Number(t.capacity)-used)} boş`:`${Number(t.capacity)} PAX`}</small>`+(guestNames?`<small class="live-marker-guests">${guestNames}</small>`:'');
@@ -2174,6 +2193,7 @@ async function deleteLiveTable(){
 function liveApplyZoom(){liveZoom=Math.max(1,Math.min(4,liveZoom));const tr=`translate(${livePan.x}px,${livePan.y}px) scale(${liveZoom})`;$('livePhoto').style.transform=tr;$('liveMarkers').style.transform=tr;$('zoomLabel').textContent=Math.round(liveZoom*100)+'%';}
 function liveSetZoom(v){liveZoom=Math.max(1,Math.min(4,v));if(liveZoom===1)livePan={x:0,y:0};liveApplyZoom();}
 $('liveTabs').addEventListener('click',e=>{const b=e.target.closest('[data-live-view]');if(!b)return;liveView=b.dataset.liveView;liveSelected=null;liveZoom=1;livePan={x:0,y:0};renderLive();});
+$('liveFullControls').addEventListener('click',e=>{const b=e.target.closest('[data-live-view]');if(!b)return;liveView=b.dataset.liveView;liveSelected=null;liveZoom=1;livePan={x:0,y:0};renderLive();});
 $('liveAddTable').onclick=liveCreateTable;
 $('liveSetupToggle').onclick=()=>{liveSetupMode=!liveSetupMode;liveSelected=null;livePendingTableIds=[];renderLive();};
 $('liveSaveTable').onclick=saveLiveTable;$('liveAddPosition').onclick=addLivePosition;$('liveDeleteTable').onclick=deleteLiveTable;
@@ -2197,7 +2217,7 @@ $('liveMarkers').addEventListener('pointerup',async e=>{
   if(p){const {error}=await sb.from('restaurant_table_positions').update({x,y}).eq('id',p.id);if(error)toast('Masa konumu kaydedilemedi: '+error.message);else{const found=livePositions.find(q=>q.id===p.id);if(found){found.x=x;found.y=y;}}}
   renderLive();
 });
-$('zoomIn').onclick=()=>liveSetZoom(liveZoom+.25);$('zoomOut').onclick=()=>liveSetZoom(liveZoom-.25);$('zoomReset').onclick=()=>liveSetZoom(1);$('liveFullZoomIn').onclick=()=>liveSetZoom(liveZoom+.25);$('liveFullZoomOut').onclick=()=>liveSetZoom(liveZoom-.25);$('liveFullZoomReset').onclick=()=>liveSetZoom(1);
+$('zoomIn').onclick=()=>liveSetZoom(liveZoom+.25);$('zoomOut').onclick=()=>liveSetZoom(liveZoom-.25);$('zoomReset').onclick=()=>liveSetZoom(1);
 const livePointers=new Map();let livePinchStart=0,livePinchZoom=1,livePanPointer=null;
 $('liveStageWrap').addEventListener('wheel',e=>{e.preventDefault();liveSetZoom(liveZoom+(e.deltaY<0?.15:-.15));},{passive:false});
 $('liveStageWrap').addEventListener('pointerdown',e=>{
