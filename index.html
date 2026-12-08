@@ -2258,20 +2258,25 @@ function liveSelectTable(id){
   renderLiveAllocationEditor();
 }
 let livePendingTableIds=[];
-async function saveLiveAssignment(){
-  const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r){toast('Önce rezervasyon seçin.');return;}
-  const ids=livePendingTableIds.slice();
+async function saveLiveAssignment(isClear=false){
+  const r=liveReservations.find(x=>x.id===liveCurrentReservation);
+  if(!r){toast('Önce rezervasyon seçin.');return;}
+  const ids=isClear?[]:livePendingTableIds.slice();
+  if(!isClear&&!ids.length){toast('Lütfen en az bir masa seçin.');return;}
   const capacity=ids.reduce((n,id)=>n+(Number(liveTables.find(t=>t.id===id)?.capacity)||0),0);
-  if(ids.length&&capacity<Number(r.guests||0)&&!confirm(`Seçilen masaların toplam kapasitesi ${capacity} PAX, rezervasyon ${r.guests} PAX. Kapasite açığına rağmen eşleştirme yapılsın mı?`))return;
-  const allocationTotal=liveAllocationTotal(livePendingAllocations);
-  const required=Math.min(Number(r.guests)||0,capacity);
-  if(allocationTotal!==required){toast(`Dağıtılan kişi sayısı ${allocationTotal}. ${required} kişi dağıtılmalı. Otomatik dağıtımı kullanabilirsiniz.`);return;}
-  const allocationRows=ids.map(id=>({table_id:id,assigned_pax:Number(livePendingAllocations[id])||0}));
+  if(!isClear&&ids.length&&capacity<Number(r.guests||0)&&!confirm(`Seçilen masaların toplam kapasitesi ${capacity} PAX, rezervasyon ${r.guests} PAX. Kapasite açığına rağmen eşleştirme yapılsın mı?`))return;
+  const allocationTotal=isClear?0:liveAllocationTotal(livePendingAllocations);
+  const required=isClear?0:Math.min(Number(r.guests)||0,capacity);
+  if(!isClear&&allocationTotal!==required){toast(`Dağıtılan kişi sayısı ${allocationTotal}. ${required} kişi dağıtılmalı. Otomatik dağıtımı kullanabilirsiniz.`);return;}
+  const allocationRows=isClear?[]:ids.map(id=>({table_id:id,assigned_pax:Number(livePendingAllocations[id])||0}));
   const {error}=await sb.rpc('replace_reservation_table_allocations',{p_reservation_id:r.id,p_allocations:allocationRows});
   if(error){toast('Masa eşleştirmesi kaydedilemedi: '+error.message);return;}
   const [{data:links,error:readError},{data:allocs,error:allocError}]=await Promise.all([sb.from('reservation_tables').select('*'),sb.from('reservation_table_allocations').select('*')]);
   if(!readError)liveAssignments=links||[];if(!allocError)liveAllocations=allocs||[];
-  livePendingTableIds=ids;renderLive();showAssignPopup('Masa eşleştirmesi yapılmıştır.');
+  livePendingTableIds=ids;
+  if(isClear)livePendingAllocations={};
+  renderLive();
+  showAssignPopup(isClear?'Masa eşleştirmesi kaldırılmıştır.':'Masa eşleştirmesi yapılmıştır.');
   if(!$('vList').classList.contains('hidden'))drawDay();
 }
 async function openLiveAssignment(resId){
@@ -2311,9 +2316,9 @@ $('liveAddTable').onclick=liveCreateTable;
 $('liveSetupToggle').onclick=()=>{liveSetupMode=!liveSetupMode;liveSelected=null;livePendingTableIds=[];renderLive();};
 $('liveSaveTable').onclick=saveLiveTable;$('liveDeleteTable').onclick=deleteLiveTable;
 $('liveReservationSelect').onchange=()=>{liveCurrentReservation=$('liveReservationSelect').value;livePendingTableIds=liveAssignments.filter(a=>a.reservation_id===liveCurrentReservation).map(a=>a.table_id);liveRefreshPendingAllocation();updateLiveAssignmentInfo();renderLiveTableList();renderLiveAllocationEditor();};
-$('liveSaveAssignment').onclick=saveLiveAssignment;
+$('liveSaveAssignment').onclick=()=>saveLiveAssignment(false);
 $('liveAutoAllocate').onclick=()=>{const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;livePendingAllocations=liveAutoAllocation(r,livePendingTableIds);renderLiveAllocationEditor();};
-$('liveClearAssignment').onclick=()=>{livePendingTableIds=[];livePendingAllocations={};saveLiveAssignment();};
+$('liveClearAssignment').onclick=()=>saveLiveAssignment(true);
 $('liveDate').onchange=async()=>{livePendingTableIds=[];livePendingAllocations={};await loadLiveData();};
 function liveCloseReservationInfo(){ $('liveReservationInfoModal').classList.add('hidden'); }
 function liveOpenReservationInfo(tableId){
