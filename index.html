@@ -343,6 +343,30 @@ textarea{resize:vertical}
 .live-allocation-total{background:#f5f3ef;border-radius:9px;padding:10px;font-size:12px;font-weight:800}
 .live-marker small{max-width:130px;white-space:normal}
 
+
+/* MOBIL DUZEN: zoom kontrolleri ekran disina tasmasin */
+.live-toolbar,.live-zoom,.live-full-controls{box-sizing:border-box;min-width:0;max-width:100%}
+.live-zoom{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin-left:auto;min-width:0}
+.live-zoom button{box-sizing:border-box;flex:0 1 38px;min-width:36px;width:auto;padding:0 7px;white-space:nowrap}
+.live-zoom span{flex:0 0 44px;min-width:44px}
+.live-fullscreen-btn{flex:0 0 auto!important;min-width:78px!important;padding:0 9px!important}
+@media(max-width:760px){
+  #liveDateTools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;width:100%}
+  #liveDateTools #liveDate{width:100%!important;min-width:0!important;max-width:100%;box-sizing:border-box}
+  #liveDateTools #panZoom{grid-column:1/-1;width:100%;margin:0;display:grid;grid-template-columns:40px minmax(42px,1fr) 40px 58px minmax(78px,1.2fr);gap:5px;align-items:center}
+  #liveDateTools #panZoom button{width:100%;min-width:0;height:38px;padding:0 4px;font-size:13px;border-radius:9px}
+  #liveDateTools #panZoom span{min-width:0;width:100%;font-size:11px}
+  .live-toolbar{width:100%;}
+  .live-full-controls{left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .live-full-controls button{min-width:0;width:100%;padding:10px 4px;font-size:14px}
+  .live-fullscreen-close{top:calc(8px + env(safe-area-inset-top));right:8px;padding:9px 11px}
+}
+@media(max-width:380px){
+  #liveDateTools #panZoom{grid-template-columns:34px minmax(34px,1fr) 34px 52px minmax(72px,1.15fr);gap:4px}
+  #liveDateTools #panZoom button{font-size:12px}
+  .live-full-controls button{font-size:13px}
+}
+
 </style>
 </head>
 
@@ -745,7 +769,7 @@ textarea{resize:vertical}
       </div>
       <div class="live-toolbar" id="liveDateTools">
         <label style="margin:0">Tarih</label><input id="liveDate" type="date" style="width:auto;min-width:145px">
-        <div class="live-zoom" id="panZoom"><button type="button" id="zoomOut">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset">Sıfırla</button><button type="button" class="live-fullscreen-btn" id="liveFullscreen">⛶ Büyüt</button></div>
+        <div class="live-zoom" id="panZoom"><button type="button" id="zoomOut">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset" title="Yakınlaştırmayı sıfırla" aria-label="Yakınlaştırmayı sıfırla">100%</button><button type="button" class="live-fullscreen-btn" id="liveFullscreen">⛶ Büyüt</button></div>
       </div>
       <div class="live-stage-wrap" id="liveStageWrap"><button type="button" class="live-fullscreen-close" id="liveFullscreenClose">✕ Kapat</button><div class="live-full-controls"><button type="button" id="liveFullZoomOut">−</button><button type="button" id="liveFullZoomReset">100%</button><button type="button" id="liveFullZoomIn">＋</button></div><div class="live-stage" id="liveStage"><img id="livePhoto" alt="Salon masa yerleşimi"><div class="live-markers" id="liveMarkers"></div></div></div>
       <div class="live-help" id="liveHint">Panoramik görsellerde yakınlaştırmak için tekerleği veya + / − düğmelerini kullanın. Yakınlaştırınca fotoğrafı sürükleyebilirsiniz.</div>
