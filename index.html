@@ -116,7 +116,8 @@ input,textarea,select{
 }
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c49a541c}
 textarea{resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.form-grid>div{min-width:0}
 .full{grid-column:1/-1}
 .phone-grid{display:grid;grid-template-columns:115px 1fr;gap:8px}
 .phone-grid select{padding:10px 7px;font-size:14px}
@@ -359,8 +360,6 @@ textarea{resize:vertical}
 .live-zoom span{flex:0 0 44px;min-width:44px}
 .live-fullscreen-btn{flex:0 0 auto!important;min-width:78px!important;padding:0 9px!important}
 @media(max-width:760px){
-  #liveDateTools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;width:100%}
-  #liveDateTools #liveDate{width:100%!important;min-width:0!important;max-width:100%;box-sizing:border-box}
   #liveDateTools #panZoom{grid-column:1/-1;width:100%;margin:0;display:grid;grid-template-columns:40px minmax(42px,1fr) 40px 58px minmax(78px,1.2fr);gap:5px;align-items:center}
   #liveDateTools #panZoom button{width:100%;min-width:0;height:38px;padding:0 4px;font-size:13px;border-radius:9px}
   #liveDateTools #panZoom span{min-width:0;width:100%;font-size:11px}
@@ -375,14 +374,6 @@ textarea{resize:vertical}
   .live-full-controls button{font-size:13px}
 }
 
-
-/* MOBIL TARIH ALANI: tarih girdisini satira sigdir */
-@media(max-width:760px){
-  #liveDateTools{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:7px!important;align-items:center!important;width:100%!important;min-width:0!important;}
-  #liveDateTools>label{font-size:12px;white-space:nowrap;}
-  #liveDateTools #liveDate{display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:40px;box-sizing:border-box!important;padding:0 7px;font-size:14px;}
-  #liveDateTools #panZoom{grid-column:1/-1!important;min-width:0!important;}
-}
 /* Atanmis masalar doluluk oranindan bagimsiz kirmizi */
 .live-marker.assigned{background:#c34242!important;color:#fff!important;border-color:#fff!important;}
 .live-marker.assigned.partial,.live-marker.assigned.full{background:#c34242!important;}
@@ -393,19 +384,6 @@ textarea{resize:vertical}
 .live-full-controls .live-full-view.active{background:#c89b4b;color:#111;border-color:#c89b4b;}
 @media(max-width:380px){.live-full-controls{left:7px;right:7px;gap:5px}.live-full-controls .live-full-view{font-size:11px;padding:10px 2px}}
 
-
-/* TARIH / SAAT KUTULARI: mobilde duzgun hizalama */
-#fDate,#fTime,#liveDate{display:block;width:100%;min-width:0;max-width:100%;height:46px;box-sizing:border-box;padding:0 12px;font-size:15px;line-height:normal;font-variant-numeric:tabular-nums;text-align:left;}
-#fTime{-webkit-appearance:none;appearance:none;}
-#fDate::-webkit-date-and-time-value,#liveDate::-webkit-date-and-time-value{text-align:left;margin:0;}
-#fTime::-webkit-date-and-time-value{text-align:left;margin:0;}
-#fDate::-webkit-calendar-picker-indicator,#liveDate::-webkit-calendar-picker-indicator{margin:0 1px 0 5px;}
-@media(max-width:760px){
-  .form-grid>div{min-width:0;}
-  #fDate,#fTime,#liveDate{height:44px;min-height:44px;padding:0 9px;font-size:14px;}
-  #liveDateTools{grid-template-columns:48px minmax(0,1fr)!important;}
-  #liveDateTools #liveDate{width:100%!important;min-width:0!important;max-width:100%!important;}
-}
 .live-reservation-modal{position:fixed;inset:0;z-index:12050;background:#101b2dcc;display:flex;align-items:center;justify-content:center;padding:14px;}
 .live-reservation-card{width:min(440px,100%);max-height:85dvh;overflow:auto;background:#fff;border-radius:16px;padding:17px;box-shadow:0 18px 60px #0005;}
 .live-reservation-card h3{margin:0 0 4px;font-size:18px;color:var(--navy);}
@@ -418,47 +396,91 @@ textarea{resize:vertical}
 .live-reservation-card .lr-actions{display:flex;gap:8px;margin-top:13px;}
 .live-reservation-card .lr-actions button{flex:1;min-width:0;}
 
-
-/* SON MOBIL TARIH/SAAT HIZALAMASI */
-#vForm .form-grid #fDate,
-#vForm .form-grid #fTime{
-  width:100%!important; min-width:0!important; max-width:100%!important;
-  height:44px!important; min-height:44px!important;
-  box-sizing:border-box!important; margin:0!important;
-  padding:0 12px!important; border-radius:11px!important;
-  font-size:15px!important; line-height:44px!important;
+/* APPLE / IOS TARIH & SAAT KUTULARI DUZELTMESI */
+#vForm .form-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:12px!important;
 }
-#vForm .form-grid #fDate,
-#liveDate{
-  text-align:center!important; text-align-last:center!important;
+#vForm .form-grid>div{
+  min-width:0!important;
+  width:100%!important;
+}
+#fDate,#fTime,#liveDate{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  border:1px solid var(--line)!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  color:var(--ink)!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  text-align-last:center!important;
   font-variant-numeric:tabular-nums;
+  box-sizing:border-box!important;
 }
 #fDate::-webkit-date-and-time-value,
+#fTime::-webkit-date-and-time-value,
 #liveDate::-webkit-date-and-time-value{
-  display:flex; align-items:center; justify-content:center;
-  width:100%; min-width:0; margin:0 auto!important; text-align:center!important;
-}
-#fTime::-webkit-date-and-time-value{
-  display:flex; align-items:center; justify-content:center;
-  width:100%; margin:0 auto!important; text-align:center!important;
+  display:block!important;
+  width:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+  text-align:center!important;
 }
 #fDate::-webkit-calendar-picker-indicator,
-#liveDate::-webkit-calendar-picker-indicator{margin:0 2px 0 4px; flex:0 0 auto;}
-#liveDateTools{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:7px;width:100%;min-width:0;}
+#fTime::-webkit-calendar-picker-indicator,
+#liveDate::-webkit-calendar-picker-indicator{
+  margin:0 0 0 4px!important;
+  padding:0!important;
+  flex:0 0 auto;
+}
+#liveDateTools{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#liveDateTools>label{
+  margin:0!important;
+  font-size:13px!important;
+  white-space:nowrap!important;
+}
 #liveDateTools #liveDate{
-  display:block!important; width:100%!important; min-width:0!important; max-width:100%!important;
-  height:44px!important; min-height:44px!important; box-sizing:border-box!important;
-  margin:0!important; padding:0 8px!important; border-radius:11px!important;
-  font-size:14px!important; line-height:44px!important;
+  min-width:140px!important;
+  height:42px!important;
+  min-height:42px!important;
+  font-size:14px!important;
+}
+@media(min-width:761px){
+  #liveDateTools{
+    grid-template-columns:auto 165px 1fr!important;
+  }
 }
 @media(max-width:760px){
-  #vForm .form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;}
-  #vForm .form-grid>div{min-width:0;width:100%;}
-  #vForm .form-grid #fDate,#vForm .form-grid #fTime{height:44px!important;min-height:44px!important;font-size:14px!important;padding:0 8px!important;}
-  #liveDateTools{grid-template-columns:48px minmax(0,1fr)!important;gap:7px!important;}
-  #liveDateTools #liveDate{height:44px!important;min-height:44px!important;padding:0 7px!important;font-size:14px!important;}
+  #fDate,#fTime{
+    font-size:14px!important;
+    padding:0 8px!important;
+  }
+  #liveDateTools #liveDate{
+    min-width:0!important;
+    width:100%!important;
+    padding:0 8px!important;
+  }
 }
-
 </style>
 </head>
 
@@ -860,7 +882,7 @@ textarea{resize:vertical}
         <span class="small-muted">Düzenleme modunda masaları sürükleyerek yerleştirin.</span>
       </div>
       <div class="live-toolbar" id="liveDateTools">
-        <label style="margin:0">Tarih</label><input id="liveDate" type="date" style="width:auto;min-width:145px">
+        <label>Tarih</label><input id="liveDate" type="date">
         <div class="live-zoom" id="panZoom"><button type="button" id="zoomOut">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset" title="Yakınlaştırmayı sıfırla" aria-label="Yakınlaştırmayı sıfırla">100%</button><button type="button" class="live-fullscreen-btn" id="liveFullscreen">⛶ Büyüt</button></div>
       </div>
       <div class="live-stage-wrap" id="liveStageWrap"><button type="button" class="live-fullscreen-close" id="liveFullscreenClose">✕ Kapat</button><div class="live-full-controls" id="liveFullControls"><button type="button" class="live-full-view active" data-live-view="a1">Açı 1</button><button type="button" class="live-full-view" data-live-view="a2">Açı 2</button><button type="button" class="live-full-view" data-live-view="a3">Açı 3</button><button type="button" class="live-full-view" data-live-view="a4">Açı 4</button></div><div class="live-stage" id="liveStage"><img id="livePhoto" alt="Salon masa yerleşimi"><div class="live-markers" id="liveMarkers"></div></div></div>
@@ -1085,7 +1107,6 @@ function go(v){
   $('logout').classList.toggle('hidden',v==='login');
   if(v==='home')refreshHome();
   if(v==='list'){
-    // Rezervasyonlar ekranı her açıldığında takvimde seçili günü esas al.
     $('dateFilter').value='day';
     loadMonth();
   }
@@ -1279,7 +1300,6 @@ function setUser(u){
     if(!$('vHome').classList.contains('hidden'))refreshHome();
     if(!$('vReport').classList.contains('hidden'))drawReport();
     if(!$('vArchive').classList.contains('hidden'))loadArchive();
-    if(!$('vLive').classList.contains('hidden'))loadLiveData();
 
   }).subscribe();
 
@@ -1606,7 +1626,6 @@ $('clearFilters').onclick=()=>{
   $('searchBox').value='';
   $('statusFilter').value='all';
   $('categoryFilter').value='all';
-  // Filtreleri temizlerken tüm tarihleri değil, takvimde seçili günü göster.
   $('dateFilter').value='day';
   drawDay();
 };
@@ -1867,7 +1886,6 @@ $('saveBtn').onclick=async()=>{
     note:savePaxNote(value('fNote'),children.free,children.half)||null
   };
 
-  // Kontenjan kontrolü: düzenlenen kayıt mevcut toplamdan düşülerek hesaplanır.
   try{
     const {data:dayRows,error:dayError}=await sb.from('reservations').select('id,guests,category,status,deleted_at')
       .eq('res_date',value('fDate'));
@@ -1937,12 +1955,6 @@ async function drawReport(){
 
   filtered.forEach(r=>{
     const originalName=String(r.taken_by||'').trim()||'Belirtilmemiş';
-
-    /*
-      Aynı personelin farklı yazılışlarını tek anahtarda birleştirir.
-      Örnek:
-      dogan = doğan = Doğan = DOĞAN
-    */
     const normalizedName=normalizeStaffName(originalName)||'belirtilmemiş';
 
     if(!staff[normalizedName]){
@@ -2202,7 +2214,6 @@ function liveSelectTable(id){
   if(liveSetupMode){renderLive();return;}
   if(!liveCurrentReservation){toast('Önce eşleştirilecek rezervasyonu seçin.');return;}
   const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;
-  // Seçimler yalnızca bellekte birikir; tek seferde Kaydet ile Supabase'e yazılır.
   const selectedIds=livePendingTableIds.slice();
   const existing=selectedIds.includes(id);
   const next=existing?selectedIds.filter(x=>x!==id):[...selectedIds,id];
@@ -2211,7 +2222,6 @@ function liveSelectTable(id){
   const extra=pax-(Number(r.guests)||0);
   $('liveAssignInfo').textContent=`${r.first_name} ${r.last_name} · ${r.guests} PAX | Seçilen masa kapasitesi: ${pax} PAX. `+(shortage>0?`${shortage} kişilik kapasite açığı var.`:extra>0?`${extra} kişilik boş kapasite kalıyor.`:'Kapasite tam karşılanıyor.');
   if(shortage>0)$('liveAssignInfo').style.color='#b8751c';else $('liveAssignInfo').style.color='';
-  // Preview selection held in memory until Save is pressed.
   livePendingTableIds=next;livePendingAllocations=liveAutoAllocation(r,next);document.querySelectorAll('.live-marker').forEach(b=>b.classList.toggle('selected',next.includes(b.dataset.tableId)));
   renderLiveAllocationEditor();
 }
@@ -2337,7 +2347,7 @@ $('liveStageWrap').addEventListener('pointermove',e=>{
 });
 function livePointerEnd(e){livePointers.delete(e.pointerId);if(livePointers.size<2)livePinchStart=0;if(livePointers.size===0){livePanPointer=null;}else if(livePointers.size===1&&liveZoom>1){const p=[...livePointers.values()][0];livePanPointer={x:p.x-livePan.x,y:p.y-livePan.y};}}
 $('liveStageWrap').addEventListener('pointerup',livePointerEnd);$('liveStageWrap').addEventListener('pointercancel',livePointerEnd);
-function liveToggleFullscreen(force){const on=force??!$('liveStageWrap').classList.contains('is-fullscreen');$('liveStageWrap').classList.toggle('is-fullscreen',on);$('liveFullscreenClose').style.display=on?'block':'none';$('liveFullscreen').textContent=on?'⤢ مصغر':'⛶ Büyüt';if(!on){liveSetZoom(1);}}
+function liveToggleFullscreen(force){const on=force??!$('liveStageWrap').classList.contains('is-fullscreen');$('liveStageWrap').classList.toggle('is-fullscreen',on);$('liveFullscreenClose').style.display=on?'block':'none';$('liveFullscreen').textContent=on?'⤢ Küçült':'⛶ Büyüt';if(!on){liveSetZoom(1);}}
 $('liveFullscreen').onclick=()=>liveToggleFullscreen();$('liveFullscreenClose').onclick=()=>liveToggleFullscreen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('liveStageWrap').classList.contains('is-fullscreen'))liveToggleFullscreen(false);});
 $('liveStageWrap').addEventListener('click',e=>{if(e.target.closest('.live-marker,button'))return;if(!liveSetupMode)liveToggleFullscreen(true);});
