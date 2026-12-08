@@ -110,15 +110,20 @@ main{max-width:1000px;margin:0 auto;padding:21px 16px}
 .nav-tab.active{background:var(--navy);border-color:var(--navy);color:white}
 label{display:block;color:var(--muted);font-size:12px;font-weight:750;margin:14px 0 7px}
 input,textarea,select{
-  width:100%;border:1px solid var(--line);border-radius:11px;
+  width:100%;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:11px;
   padding:12px 13px;background:white;color:var(--ink);font-size:15px;outline:none;
   min-height:44px;
 }
+input[type="date"],input[type="time"]{
+  display:block;width:100%;min-width:0;max-width:100%;
+  -webkit-appearance:none;appearance:none;
+}
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c49a541c}
 textarea{resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.form-grid > div{min-width:0}
 .full{grid-column:1/-1}
-.phone-grid{display:grid;grid-template-columns:115px 1fr;gap:8px}
+.phone-grid{display:grid;grid-template-columns:115px minmax(0,1fr);gap:8px}
 .phone-grid select{padding:10px 7px;font-size:14px}
 .err{color:var(--red);font-size:13px;min-height:18px;margin:9px 0}
 .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -588,7 +593,6 @@ textarea{resize:vertical}
     <button class="btn btn-light btn-block hidden" id="cancelEdit">Düzenlemeden Vazgeç</button>
   </div>
 </section>
-
 
 <section id="vQuota" class="hidden">
   <div class="nav-row">
