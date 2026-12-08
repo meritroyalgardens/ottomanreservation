@@ -804,13 +804,11 @@ textarea{resize:vertical}
     <aside class="live-side">
       <div id="liveSetupPanel">
         <h3 class="section-title">Masa planı kurulumu</h3>
-        <p class="live-help">Her fiziksel masa bir kez oluşturulur. Aynı masa diğer fotoğraflara farklı konumlarda eklenebilir; numarası ve kapasitesi bütün görünümlerde aynıdır.</p>
+        <p class="live-help">Her açı için masa yerleşimini ayrı ayrı düzenleyebilirsiniz. Masa numarası ve kapasitesi sistemde kayıtlıdır.</p>
         <div id="liveEditor" class="hidden">
           <div class="live-field"><label>Masa numarası / adı</label><input id="liveTableName" maxlength="24" placeholder="M 01"></div>
           <div class="live-field"><label>Kapasite (PAX)</label><select id="liveTablePax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option></select></div>
           <button class="btn btn-primary btn-block" id="liveSaveTable">Masa bilgilerini kaydet</button>
-          <div class="live-field"><label>Aynı masayı başka görünümde göster</label><select id="liveTarget"><option value="a1">Açı 1</option><option value="a2">Açı 2</option><option value="a3">Açı 3</option><option value="a4">Açı 4</option></select></div>
-          <button class="btn btn-outline btn-block" id="liveAddPosition">Bu görünüme ekle</button>
           <button class="btn btn-danger btn-block" id="liveDeleteTable" style="margin-top:8px">Masayı tamamen sil</button>
         </div>
         <div id="liveNoSelection" class="empty">Düzenlemek için bir masa ekleyin veya mevcut masa numarasına dokunun.</div>
@@ -2179,12 +2177,6 @@ async function saveLiveTable(){
   const {error}=await sb.from('restaurant_tables').update({name,capacity}).eq('id',liveSelected);
   if(error){toast('Masa bilgisi kaydedilemedi: '+error.message);return;}await loadLiveData();liveSelected=liveSelected;toast('Masa bilgileri tüm görünümlerde güncellendi.');
 }
-async function addLivePosition(){
-  if(!liveSelected)return;const view=$('liveTarget').value;
-  if(livePos(liveSelected,view)){toast('Bu masa seçilen görünümde zaten var.');return;}
-  const {error}=await sb.from('restaurant_table_positions').insert({table_id:liveSelected,view_key:view,x:50,y:50});
-  if(error){toast('Görünüm eklenemedi: '+error.message);return;}liveView=view;await loadLiveData();liveSelected=liveSelected;renderLive();toast('Masa diğer görünüme eklendi. Yerini sürükleyerek ayarlayın.');
-}
 async function deleteLiveTable(){
   if(!liveSelected||!confirm('Bu fiziksel masayı bütün görünümlerden silmek istiyor musunuz? Mevcut rezervasyon eşleştirmeleri de kaldırılır.'))return;
   const id=liveSelected;const {error}=await sb.from('restaurant_tables').delete().eq('id',id);
@@ -2196,7 +2188,7 @@ $('liveTabs').addEventListener('click',e=>{const b=e.target.closest('[data-live-
 $('liveFullControls').addEventListener('click',e=>{const b=e.target.closest('[data-live-view]');if(!b)return;liveView=b.dataset.liveView;liveSelected=null;liveZoom=1;livePan={x:0,y:0};renderLive();});
 $('liveAddTable').onclick=liveCreateTable;
 $('liveSetupToggle').onclick=()=>{liveSetupMode=!liveSetupMode;liveSelected=null;livePendingTableIds=[];renderLive();};
-$('liveSaveTable').onclick=saveLiveTable;$('liveAddPosition').onclick=addLivePosition;$('liveDeleteTable').onclick=deleteLiveTable;
+$('liveSaveTable').onclick=saveLiveTable;$('liveDeleteTable').onclick=deleteLiveTable;
 $('liveReservationSelect').onchange=()=>{liveCurrentReservation=$('liveReservationSelect').value;livePendingTableIds=liveAssignments.filter(a=>a.reservation_id===liveCurrentReservation).map(a=>a.table_id);liveRefreshPendingAllocation();updateLiveAssignmentInfo();renderLiveTableList();renderLiveAllocationEditor();};
 $('liveSaveAssignment').onclick=saveLiveAssignment;
 $('liveAutoAllocate').onclick=()=>{const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;livePendingAllocations=liveAutoAllocation(r,livePendingTableIds);renderLiveAllocationEditor();};
