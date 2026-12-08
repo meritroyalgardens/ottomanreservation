@@ -393,6 +393,31 @@ textarea{resize:vertical}
 .live-full-controls .live-full-view.active{background:#c89b4b;color:#111;border-color:#c89b4b;}
 @media(max-width:380px){.live-full-controls{left:7px;right:7px;gap:5px}.live-full-controls .live-full-view{font-size:11px;padding:10px 2px}}
 
+
+/* TARIH / SAAT KUTULARI: mobilde duzgun hizalama */
+#fDate,#fTime,#liveDate{display:block;width:100%;min-width:0;max-width:100%;height:46px;box-sizing:border-box;padding:0 12px;font-size:15px;line-height:normal;font-variant-numeric:tabular-nums;text-align:left;}
+#fTime{-webkit-appearance:none;appearance:none;}
+#fDate::-webkit-date-and-time-value,#liveDate::-webkit-date-and-time-value{text-align:left;margin:0;}
+#fTime::-webkit-date-and-time-value{text-align:left;margin:0;}
+#fDate::-webkit-calendar-picker-indicator,#liveDate::-webkit-calendar-picker-indicator{margin:0 1px 0 5px;}
+@media(max-width:760px){
+  .form-grid>div{min-width:0;}
+  #fDate,#fTime,#liveDate{height:44px;min-height:44px;padding:0 9px;font-size:14px;}
+  #liveDateTools{grid-template-columns:48px minmax(0,1fr)!important;}
+  #liveDateTools #liveDate{width:100%!important;min-width:0!important;max-width:100%!important;}
+}
+.live-reservation-modal{position:fixed;inset:0;z-index:12050;background:#101b2dcc;display:flex;align-items:center;justify-content:center;padding:14px;}
+.live-reservation-card{width:min(440px,100%);max-height:85dvh;overflow:auto;background:#fff;border-radius:16px;padding:17px;box-shadow:0 18px 60px #0005;}
+.live-reservation-card h3{margin:0 0 4px;font-size:18px;color:var(--navy);}
+.live-reservation-card .lr-sub{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.live-reservation-card .lr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.live-reservation-card .lr-item{min-width:0;background:#f5f3ef;border-radius:9px;padding:9px;}
+.live-reservation-card .lr-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px;}
+.live-reservation-card .lr-item b{display:block;color:var(--ink);font-size:13px;overflow-wrap:anywhere;}
+.live-reservation-card .lr-note{margin-top:8px;background:#fff8e9;border-radius:9px;padding:10px;font-size:12px;line-height:1.45;white-space:pre-wrap;}
+.live-reservation-card .lr-actions{display:flex;gap:8px;margin-top:13px;}
+.live-reservation-card .lr-actions button{flex:1;min-width:0;}
+
 </style>
 </head>
 
@@ -831,6 +856,19 @@ textarea{resize:vertical}
 
 </main>
 
+
+<div id="liveReservationInfoModal" class="live-reservation-modal hidden" role="dialog" aria-modal="true" aria-labelledby="liveReservationInfoTitle">
+  <div class="live-reservation-card">
+    <h3 id="liveReservationInfoTitle">Rezervasyon bilgisi</h3>
+    <div class="lr-sub" id="liveReservationInfoSubtitle"></div>
+    <div class="lr-grid" id="liveReservationInfoGrid"></div>
+    <div class="lr-note hidden" id="liveReservationInfoNote"></div>
+    <div class="lr-actions">
+      <button type="button" class="btn btn-outline" id="liveReservationInfoClose">Kapat</button>
+      <button type="button" class="btn btn-primary" id="liveReservationInfoSelect">Bu masayı seç</button>
+    </div>
+  </div>
+</div>
 <script>
 const SUPABASE_URL = 'https://retdszkkqtxrcrbqqphw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_w4DOGO1aaL04vHlxwXd4gA_NjGMU7bq';
@@ -2194,7 +2232,38 @@ $('liveSaveAssignment').onclick=saveLiveAssignment;
 $('liveAutoAllocate').onclick=()=>{const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;livePendingAllocations=liveAutoAllocation(r,livePendingTableIds);renderLiveAllocationEditor();};
 $('liveClearAssignment').onclick=()=>{livePendingTableIds=[];livePendingAllocations={};saveLiveAssignment();};
 $('liveDate').onchange=async()=>{livePendingTableIds=[];livePendingAllocations={};await loadLiveData();};
-$('liveMarkers').addEventListener('click',e=>{const b=e.target.closest('[data-table-id]');if(!b)return;liveSelectTable(b.dataset.tableId);});
+function liveCloseReservationInfo(){ $('liveReservationInfoModal').classList.add('hidden'); }
+function liveOpenReservationInfo(tableId){
+  const table=liveTables.find(t=>t.id===tableId);if(!table)return;
+  const linked=liveAssignedTo(tableId);
+  if(!linked.length)return;
+  const reservation=linked[0];
+  const allTableIds=liveAssignments.filter(a=>a.reservation_id===reservation.id).map(a=>a.table_id);
+  const tableNames=liveTables.filter(t=>allTableIds.includes(t.id)).map(t=>t.name).join(', ')||'—';
+  const allocation=liveSavedPax(reservation.id,tableId);
+  const category=reservation.category==='casino'?'Casino':'Otel';
+  const items=[
+    ['Misafir',`${reservation.first_name||''} ${reservation.last_name||''}`.trim()||'—'],
+    ['Tarih',reservation.res_date||'—'],
+    ['Saat',hhmm(reservation.res_time)||'—'],
+    ['Kişi sayısı',`${Number(reservation.guests)||0} PAX`],
+    ['Telefon',reservation.phone||'—'],
+    ['Rezervasyon türü',category],
+    ['İşlemi yapan',reservation.taken_by||'—'],
+    ['Bu masaya dağıtılan',allocation===null?'—':`${allocation} PAX`],
+    ['Eşleştirilen masalar',tableNames]
+  ];
+  $('liveReservationInfoSubtitle').textContent=`${table.name} · ${Number(table.capacity)||0} kişilik masa`;
+  $('liveReservationInfoGrid').innerHTML=items.map(([label,value])=>`<div class="lr-item"><small>${liveEsc(label)}</small><b>${liveEsc(value)}</b></div>`).join('');
+  const note=$('liveReservationInfoNote');
+  if(reservation.note){note.textContent='Not: '+reservation.note;note.classList.remove('hidden');}else{note.textContent='';note.classList.add('hidden');}
+  $('liveReservationInfoSelect').onclick=()=>{liveCloseReservationInfo();liveSelectTable(tableId);};
+  $('liveReservationInfoModal').classList.remove('hidden');
+}
+$('liveReservationInfoClose').onclick=liveCloseReservationInfo;
+$('liveReservationInfoModal').addEventListener('click',e=>{if(e.target===$('liveReservationInfoModal'))liveCloseReservationInfo();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')liveCloseReservationInfo();});
+$('liveMarkers').addEventListener('click',e=>{const b=e.target.closest('[data-table-id]');if(!b)return;const id=b.dataset.tableId;const assigned=liveAssignedTo(id);if(!liveSetupMode&&assigned.length){liveOpenReservationInfo(id);return;}liveSelectTable(id);});
 $('liveMarkers').addEventListener('pointerdown',e=>{
   const b=e.target.closest('[data-table-id]');if(!b||!liveSetupMode)return;
   const id=b.dataset.tableId;liveSelected=id;liveDragging={id,pointerId:e.pointerId};b.setPointerCapture(e.pointerId);e.preventDefault();
