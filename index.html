@@ -418,6 +418,47 @@ textarea{resize:vertical}
 .live-reservation-card .lr-actions{display:flex;gap:8px;margin-top:13px;}
 .live-reservation-card .lr-actions button{flex:1;min-width:0;}
 
+
+/* SON MOBIL TARIH/SAAT HIZALAMASI */
+#vForm .form-grid #fDate,
+#vForm .form-grid #fTime{
+  width:100%!important; min-width:0!important; max-width:100%!important;
+  height:44px!important; min-height:44px!important;
+  box-sizing:border-box!important; margin:0!important;
+  padding:0 12px!important; border-radius:11px!important;
+  font-size:15px!important; line-height:44px!important;
+}
+#vForm .form-grid #fDate,
+#liveDate{
+  text-align:center!important; text-align-last:center!important;
+  font-variant-numeric:tabular-nums;
+}
+#fDate::-webkit-date-and-time-value,
+#liveDate::-webkit-date-and-time-value{
+  display:flex; align-items:center; justify-content:center;
+  width:100%; min-width:0; margin:0 auto!important; text-align:center!important;
+}
+#fTime::-webkit-date-and-time-value{
+  display:flex; align-items:center; justify-content:center;
+  width:100%; margin:0 auto!important; text-align:center!important;
+}
+#fDate::-webkit-calendar-picker-indicator,
+#liveDate::-webkit-calendar-picker-indicator{margin:0 2px 0 4px; flex:0 0 auto;}
+#liveDateTools{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:7px;width:100%;min-width:0;}
+#liveDateTools #liveDate{
+  display:block!important; width:100%!important; min-width:0!important; max-width:100%!important;
+  height:44px!important; min-height:44px!important; box-sizing:border-box!important;
+  margin:0!important; padding:0 8px!important; border-radius:11px!important;
+  font-size:14px!important; line-height:44px!important;
+}
+@media(max-width:760px){
+  #vForm .form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;}
+  #vForm .form-grid>div{min-width:0;width:100%;}
+  #vForm .form-grid #fDate,#vForm .form-grid #fTime{height:44px!important;min-height:44px!important;font-size:14px!important;padding:0 8px!important;}
+  #liveDateTools{grid-template-columns:48px minmax(0,1fr)!important;gap:7px!important;}
+  #liveDateTools #liveDate{height:44px!important;min-height:44px!important;padding:0 7px!important;font-size:14px!important;}
+}
+
 </style>
 </head>
 
