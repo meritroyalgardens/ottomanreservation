@@ -116,8 +116,7 @@ input,textarea,select{
 }
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c49a541c}
 textarea{resize:vertical}
-.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
-.form-grid>div{min-width:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .full{grid-column:1/-1}
 .phone-grid{display:grid;grid-template-columns:115px 1fr;gap:8px}
 .phone-grid select{padding:10px 7px;font-size:14px}
@@ -296,199 +295,6 @@ textarea{resize:vertical}
   .res-actions .btn{flex:1}
   .list-summary-number{font-size:23px}
 }
-
-/* CANLI GORUNUM - masa plani */
-.live-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
-.live-panel,.live-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}
-.live-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.live-tab{border:1px solid var(--line);background:#f7f7f5;color:var(--muted);padding:9px 11px;border-radius:9px;font-size:12px;font-weight:800}
-.live-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.live-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.live-stage-wrap{width:100%;height:auto;overflow:hidden;border-radius:12px;background:#e9e5dd;position:relative;touch-action:pan-y}
-.live-stage{position:relative;width:100%;overflow:visible;touch-action:pan-y;cursor:default;line-height:0}
-.live-stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.live-markers{position:absolute;inset:0;pointer-events:none}
-.live-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;min-width:39px;height:39px;padding:0 8px;background:#16845b;color:#fff;font-size:11px;font-weight:900;box-shadow:0 2px 9px #0005;pointer-events:auto;touch-action:none;white-space:nowrap;line-height:1.1}
-.live-marker.partial{background:#c18a25}.live-marker.full{background:#c34242}.live-marker.selected{outline:3px solid #f2d28f;outline-offset:2px}
-.live-marker small{display:block;font-size:9px;font-weight:700}
-.live-list{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
-.live-table-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0eee9;font-size:12px}
-.live-pill{background:#f1f3f5;border-radius:20px;padding:4px 8px;font-weight:800;white-space:nowrap}
-.live-help{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}
-.live-field{margin:10px 0}.live-field label{margin:0 0 5px}
-.live-zoom{display:flex;gap:6px;margin-left:auto}.live-zoom button{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--navy);font-weight:900}
-.live-zoom span{font-size:11px;color:var(--muted);align-self:center;min-width:40px;text-align:center}
-.live-fullscreen-btn{height:34px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--navy);font-weight:800;padding:0 10px}
-.live-stage-wrap.is-fullscreen{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;border-radius:0;background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
-.live-stage-wrap.is-fullscreen .live-stage{width:100%;max-width:100%;max-height:calc(100dvh - 76px);margin:auto;touch-action:none}
-.live-stage-wrap.is-fullscreen #livePhoto{width:100%;height:auto;max-height:calc(100dvh - 76px);object-fit:contain}
-.live-stage-wrap.is-fullscreen .live-markers{height:100%;}
-.live-full-controls{display:none;position:fixed;z-index:10001;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));gap:8px;align-items:center}.live-full-controls button{border:0;border-radius:10px;background:#fff;color:#17243b;font-weight:900;padding:11px 15px;font-size:16px}.live-stage-wrap.is-fullscreen .live-full-controls{display:flex}
-.live-fullscreen-close{display:none;position:fixed;z-index:10001;top:calc(12px + env(safe-area-inset-top));right:12px;background:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800}
-.live-stage-wrap.is-fullscreen ~ .live-help{display:none}
-.live-stage-wrap.is-fullscreen .live-marker{min-width:42px;height:42px;font-size:12px}
-@media(max-width:760px){.live-stage-wrap.is-fullscreen .live-stage{width:100%;max-height:calc(100dvh - 90px)}.live-stage-wrap.is-fullscreen #livePhoto{max-height:calc(100dvh - 90px)}.live-stage-wrap.is-fullscreen .live-marker{min-width:38px;height:38px}}
-.live-modal-back{position:fixed;inset:0;background:#101b2dcc;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px}
-.live-modal{background:#fff;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:18px;padding:18px;box-shadow:0 18px 60px #0005}
-.live-modal h3{margin:0 0 6px;font-size:18px}.live-modal p{color:var(--muted);font-size:12px;line-height:1.5}
-.live-choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;font-size:13px}
-.live-choice input{width:18px;min-height:18px;margin:0}.live-warning{background:#fff4df;color:#8a5a15;border-radius:10px;padding:11px;font-size:12px;line-height:1.5;margin:10px 0}
-.live-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.live-summary div{background:#f5f3ef;border-radius:10px;padding:10px;font-size:11px;color:var(--muted)}.live-summary b{display:block;font-size:19px;color:var(--navy);margin-top:3px}
-@media(max-width:760px){.live-layout{grid-template-columns:1fr}.live-side{order:2}.live-panel{order:1}.live-marker{min-width:34px;height:34px;font-size:10px}.live-zoom{margin-left:0}}
-
-
-.live-allocation-panel{margin:10px 0;display:grid;gap:7px}
-.live-allocation-row{display:grid;grid-template-columns:minmax(0,1fr) 88px 70px;gap:7px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px}
-.live-allocation-row input{min-height:34px;padding:6px;text-align:center;margin:0}
-.live-allocation-row small{display:block;color:var(--muted);font-size:10px}
-.live-allocation-total{background:#f5f3ef;border-radius:9px;padding:10px;font-size:12px;font-weight:800}
-.live-marker small{max-width:130px;white-space:normal}
-
-
-/* KOMPAKT MASA BALONCUKLARI */
-.live-marker{min-width:0!important;width:auto;height:auto!important;max-width:116px;padding:4px 7px!important;border:1.5px solid #fff!important;border-radius:9px!important;font-size:10px!important;line-height:1.05!important;white-space:normal!important;text-align:center;box-shadow:0 1px 5px #0005!important}
-.live-marker-name{display:block;font-size:10px;font-weight:900;line-height:1.1;white-space:nowrap}
-.live-marker small{display:block;margin-top:2px;font-size:8px!important;font-weight:700;line-height:1.05;white-space:nowrap;max-width:102px;overflow:hidden;text-overflow:ellipsis}
-.live-marker .live-marker-guests{font-size:7px!important;font-weight:600;max-width:102px}
-.live-marker.selected{outline:2px solid #f2d28f!important;outline-offset:1px}
-@media(max-width:760px){.live-marker{max-width:94px;padding:3px 5px!important;border-radius:7px!important}.live-marker-name{font-size:9px}.live-marker small{font-size:7px!important;max-width:84px}.live-marker .live-marker-guests{font-size:6px!important;max-width:84px}}
-
-/* MOBIL DUZEN: zoom kontrolleri ekran disina tasmasin */
-.live-toolbar,.live-zoom,.live-full-controls{box-sizing:border-box;min-width:0;max-width:100%}
-.live-zoom{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin-left:auto;min-width:0}
-.live-zoom button{box-sizing:border-box;flex:0 1 38px;min-width:36px;width:auto;padding:0 7px;white-space:nowrap}
-.live-zoom span{flex:0 0 44px;min-width:44px}
-.live-fullscreen-btn{flex:0 0 auto!important;min-width:78px!important;padding:0 9px!important}
-@media(max-width:760px){
-  #liveDateTools #panZoom{grid-column:1/-1;width:100%;margin:0;display:grid;grid-template-columns:40px minmax(42px,1fr) 40px 58px minmax(78px,1.2fr);gap:5px;align-items:center}
-  #liveDateTools #panZoom button{width:100%;min-width:0;height:38px;padding:0 4px;font-size:13px;border-radius:9px}
-  #liveDateTools #panZoom span{min-width:0;width:100%;font-size:11px}
-  .live-toolbar{width:100%;}
-  .live-full-controls{left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .live-full-controls button{min-width:0;width:100%;padding:10px 4px;font-size:14px}
-  .live-fullscreen-close{top:calc(8px + env(safe-area-inset-top));right:8px;padding:9px 11px}
-}
-@media(max-width:380px){
-  #liveDateTools #panZoom{grid-template-columns:34px minmax(34px,1fr) 34px 52px minmax(72px,1.15fr);gap:4px}
-  #liveDateTools #panZoom button{font-size:12px}
-  .live-full-controls button{font-size:13px}
-}
-
-/* Atanmis masalar doluluk oranindan bagimsiz kirmizi */
-.live-marker.assigned{background:#c34242!important;color:#fff!important;border-color:#fff!important;}
-.live-marker.assigned.partial,.live-marker.assigned.full{background:#c34242!important;}
-/* Tam ekranda zoom tuslari yerine salon gecisleri */
-.live-full-controls{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
-.live-stage-wrap.is-fullscreen .live-full-controls{display:grid;}
-.live-full-controls .live-full-view{min-width:0;width:100%;padding:11px 5px;font-size:13px;border:1px solid #ffffff55;border-radius:10px;background:#fff;color:#17243b;font-weight:850;white-space:nowrap;}
-.live-full-controls .live-full-view.active{background:#c89b4b;color:#111;border-color:#c89b4b;}
-@media(max-width:380px){.live-full-controls{left:7px;right:7px;gap:5px}.live-full-controls .live-full-view{font-size:11px;padding:10px 2px}}
-
-.live-reservation-modal{position:fixed;inset:0;z-index:12050;background:#101b2dcc;display:flex;align-items:center;justify-content:center;padding:14px;}
-.live-reservation-card{width:min(440px,100%);max-height:85dvh;overflow:auto;background:#fff;border-radius:16px;padding:17px;box-shadow:0 18px 60px #0005;}
-.live-reservation-card h3{margin:0 0 4px;font-size:18px;color:var(--navy);}
-.live-reservation-card .lr-sub{font-size:12px;color:var(--muted);margin-bottom:12px;}
-.live-reservation-card .lr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.live-reservation-card .lr-item{min-width:0;background:#f5f3ef;border-radius:9px;padding:9px;}
-.live-reservation-card .lr-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px;}
-.live-reservation-card .lr-item b{display:block;color:var(--ink);font-size:13px;overflow-wrap:anywhere;}
-.live-reservation-card .lr-note{margin-top:8px;background:#fff8e9;border-radius:9px;padding:10px;font-size:12px;line-height:1.45;white-space:pre-wrap;}
-.live-reservation-card .lr-actions{display:flex;gap:8px;margin-top:13px;}
-.live-reservation-card .lr-actions button{flex:1;min-width:0;}
-
-/* MASA ESLESTIRME POP-UP */
-.assign-popup-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;background:rgba(16,27,45,.72)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;}
-.assign-popup-overlay.hidden{display:none!important;}
-.assign-popup-card{width:min(350px,100%);background:#fff;border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);}
-.assign-popup-icon{width:46px;height:46px;margin:0 auto 10px;border-radius:999px;background:#E5F5EC;color:var(--green);display:grid;place-items:center;font-size:22px;font-weight:900;}
-.assign-popup-card h4{margin:0 0 6px;font-size:16px;color:var(--navy);}
-.assign-popup-card p{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.45;}
-
-/* APPLE / IOS TARIH & SAAT KUTULARI DUZELTMESI */
-#vForm .form-grid{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  column-gap:12px!important;
-}
-#vForm .form-grid>div{
-  min-width:0!important;
-  width:100%!important;
-}
-#fDate,#fTime,#liveDate{
-  -webkit-appearance:none!important;
-  appearance:none!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  height:44px!important;
-  min-height:44px!important;
-  margin:0!important;
-  padding:0 10px!important;
-  border:1px solid var(--line)!important;
-  border-radius:11px!important;
-  background:#fff!important;
-  color:var(--ink)!important;
-  font-size:15px!important;
-  line-height:1.2!important;
-  text-align:center!important;
-  text-align-last:center!important;
-  font-variant-numeric:tabular-nums;
-  box-sizing:border-box!important;
-}
-#fDate::-webkit-date-and-time-value,
-#fTime::-webkit-date-and-time-value,
-#liveDate::-webkit-date-and-time-value{
-  display:block!important;
-  width:100%!important;
-  margin:0 auto!important;
-  padding:0!important;
-  text-align:center!important;
-}
-#fDate::-webkit-calendar-picker-indicator,
-#fTime::-webkit-calendar-picker-indicator,
-#liveDate::-webkit-calendar-picker-indicator{
-  margin:0 0 0 4px!important;
-  padding:0!important;
-  flex:0 0 auto;
-}
-#liveDateTools{
-  display:grid!important;
-  grid-template-columns:auto minmax(0,1fr)!important;
-  align-items:center!important;
-  gap:8px!important;
-  width:100%!important;
-  min-width:0!important;
-}
-#liveDateTools>label{
-  margin:0!important;
-  font-size:13px!important;
-  white-space:nowrap!important;
-}
-#liveDateTools #liveDate{
-  min-width:140px!important;
-  height:42px!important;
-  min-height:42px!important;
-  font-size:14px!important;
-}
-@media(min-width:761px){
-  #liveDateTools{
-    grid-template-columns:auto 165px 1fr!important;
-  }
-}
-@media(max-width:760px){
-  #fDate,#fTime{
-    font-size:14px!important;
-    padding:0 8px!important;
-  }
-  #liveDateTools #liveDate{
-    min-width:0!important;
-    width:100%!important;
-    padding:0 8px!important;
-  }
-}
 </style>
 </head>
 
@@ -560,7 +366,6 @@ textarea{resize:vertical}
     <div class="actions">
       <button class="btn btn-primary" data-go="form">＋ Yeni Rezervasyon</button>
       <button class="btn btn-light" data-go="list">☷ Rezervasyonlar</button>
-      <button class="btn btn-light" data-go="live">▣ Canlı Görünüm</button>
       <button class="btn btn-light" data-go="report">▤ Personel Raporu</button>
       <button class="btn btn-light" data-go="quota">▦ Günlük Kontenjan</button>
       <button class="btn btn-light" data-go="archive">▣ Silinen / İptal Edilen</button>
@@ -638,7 +443,6 @@ textarea{resize:vertical}
   </div>
 
   <div class="day-heading" id="dayLbl"></div>
-  <div class="small-muted" id="assignmentSummary" style="margin:0 0 10px"></div>
   <div id="items"></div>
   <button class="btn btn-gold btn-block" id="addForDay" style="margin-top:13px">＋ Bu Güne Rezervasyon Ekle</button>
 </section>
@@ -647,7 +451,6 @@ textarea{resize:vertical}
   <div class="nav-row">
     <button class="nav-tab" data-go="home">‹ Ana Ekran</button>
     <button class="nav-tab" data-go="list">Rezervasyonlar</button>
-    <button class="nav-tab" data-go="live">Canlı Görünüm</button>
   </div>
   <h2 class="page-title" id="formTitle">Yeni Rezervasyon</h2>
   <p class="page-subtitle">Misafir bilgilerini eksiksiz girin.</p>
@@ -791,7 +594,6 @@ textarea{resize:vertical}
   <div class="nav-row">
     <button class="nav-tab" data-go="home">‹ Ana Ekran</button>
     <button class="nav-tab" data-go="list">Rezervasyonlar</button>
-    <button class="nav-tab" data-go="live">Canlı Görünüm</button>
     <button class="nav-tab active">Günlük Kontenjan</button>
   </div>
   <h2 class="page-title">Günlük Kontenjan</h2>
@@ -824,7 +626,6 @@ textarea{resize:vertical}
   <div class="nav-row">
     <button class="nav-tab" data-go="home">‹ Ana Ekran</button>
     <button class="nav-tab" data-go="list">Rezervasyonlar</button>
-    <button class="nav-tab" data-go="live">Canlı Görünüm</button>
     <button class="nav-tab" data-go="report">Personel Raporu</button>
   </div>
   <h2 class="page-title">Silinen ve İptal Edilen Kayıtlar</h2>
@@ -844,7 +645,6 @@ textarea{resize:vertical}
   <div class="nav-row">
     <button class="nav-tab" data-go="home">‹ Ana Ekran</button>
     <button class="nav-tab" data-go="list">Rezervasyonlar</button>
-    <button class="nav-tab" data-go="live">Canlı Görünüm</button>
     <button class="nav-tab active">Personel Raporu</button>
   </div>
   <h2 class="page-title">Personel Performansı</h2>
@@ -867,87 +667,8 @@ textarea{resize:vertical}
   </div>
   <button class="btn btn-gold btn-block" id="exportReport">↓ Raporu CSV Olarak İndir</button>
 </section>
-
-<section id="vLive" class="hidden">
-  <div class="nav-row">
-    <button class="nav-tab" data-go="home">‹ Ana Ekran</button>
-    <button class="nav-tab" data-go="list">Rezervasyonlar</button>
-    <button class="nav-tab active">Canlı Görünüm</button>
-  </div>
-  <h2 class="page-title">Canlı Görünüm</h2>
-  <p class="page-subtitle">Masa yerleşimi tüm tarihler için sabittir. Rezervasyonlar kaydedildikten sonra masalarla eşleştirilir.</p>
-  <div class="live-layout">
-    <div class="live-panel">
-      <div class="live-tabs" id="liveTabs">
-        <button class="live-tab active" data-live-view="a1">Açı 1</button>
-        <button class="live-tab" data-live-view="a2">Açı 2</button>
-        <button class="live-tab" data-live-view="a3">Açı 3</button>
-        <button class="live-tab" data-live-view="a4">Açı 4</button>
-      </div>
-      <div class="live-toolbar" id="liveSetupTools">
-        <button class="btn btn-gold" id="liveAddTable">＋ Masa Ekle</button>
-        <button class="btn btn-outline" id="liveSetupToggle">Masa planını düzenle</button>
-        <span class="small-muted">Düzenleme modunda masaları sürükleyerek yerleştirin.</span>
-      </div>
-      <div class="live-toolbar" id="liveDateTools">
-        <label>Tarih</label><input id="liveDate" type="date">
-        <div class="live-zoom" id="panZoom"><button type="button" id="zoomOut">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset" title="Yakınlaştırmayı sıfırla" aria-label="Yakınlaştırmayı sıfırla">100%</button><button type="button" class="live-fullscreen-btn" id="liveFullscreen">⛶ Büyüt</button></div>
-      </div>
-      <div class="live-stage-wrap" id="liveStageWrap"><button type="button" class="live-fullscreen-close" id="liveFullscreenClose">✕ Kapat</button><div class="live-full-controls" id="liveFullControls"><button type="button" class="live-full-view active" data-live-view="a1">Açı 1</button><button type="button" class="live-full-view" data-live-view="a2">Açı 2</button><button type="button" class="live-full-view" data-live-view="a3">Açı 3</button><button type="button" class="live-full-view" data-live-view="a4">Açı 4</button></div><div class="live-stage" id="liveStage"><img id="livePhoto" alt="Salon masa yerleşimi"><div class="live-markers" id="liveMarkers"></div></div></div>
-      <div class="live-help" id="liveHint">Yakınlaştırmak için + / − düğmelerini kullanın. Fotoğrafı büyüttüğünüzde sürükleyerek salonun farklı bölümlerini görebilirsiniz.</div>
-      <div class="live-list" id="liveTableList"></div>
-    </div>
-    <aside class="live-side">
-      <div id="liveSetupPanel">
-        <h3 class="section-title">Masa planı kurulumu</h3>
-        <p class="live-help">Her açı için masa yerleşimini ayrı ayrı düzenleyebilirsiniz. Masa numarası ve kapasitesi sistemde kayıtlıdır.</p>
-        <div id="liveEditor" class="hidden">
-          <div class="live-field"><label>Masa numarası / adı</label><input id="liveTableName" maxlength="24" placeholder="M 01"></div>
-          <div class="live-field"><label>Kapasite (PAX)</label><select id="liveTablePax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option></select></div>
-          <button class="btn btn-primary btn-block" id="liveSaveTable">Masa bilgilerini kaydet</button>
-          <button class="btn btn-danger btn-block" id="liveDeleteTable" style="margin-top:8px">Masayı tamamen sil</button>
-        </div>
-        <div id="liveNoSelection" class="empty">Düzenlemek için bir masa ekleyin veya mevcut masa numarasına dokunun.</div>
-      </div>
-      <div id="liveAssignPanel" class="hidden">
-        <h3 class="section-title">Rezervasyon eşleştirme</h3>
-        <p class="live-help">Rezervasyonu listeden seçip birden fazla masayı işaretleyebilirsiniz. Aynı rezervasyon tek kayıt olarak kalır.</p>
-        <label>Seçili tarihteki rezervasyon</label><select id="liveReservationSelect"><option value="">Rezervasyon seçin</option></select>
-        <div id="liveAssignInfo" class="live-help">Henüz rezervasyon seçilmedi.</div>
-        <div id="liveAllocationPanel" class="live-allocation-panel"></div>
-        <button class="btn btn-outline btn-block" id="liveAutoAllocate" type="button">Kişileri masalara otomatik dağıt</button>
-        <button class="btn btn-primary btn-block" id="liveSaveAssignment">Masa eşleştirmesini kaydet</button>
-        <button class="btn btn-outline btn-block" id="liveClearAssignment" style="margin-top:7px">Eşleştirmeyi kaldır</button>
-      </div>
-      <div class="live-summary"><div>Seçili gün rezervasyon<b id="liveResCount">0</b></div><div>Eşleştirilmemiş<b id="liveUnassigned">0</b></div></div>
-      <div class="live-help" id="liveSetupStatus">Masa planı verileri Supabase üzerinde tüm personelle paylaşılır.</div>
-    </aside>
-  </div>
-</section>
-
 </main>
 
-
-<div id="assignPopupModal" class="assign-popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="assignPopupText">
-  <div class="assign-popup-card">
-    <div class="assign-popup-icon">✓</div>
-    <p id="assignPopupText">Masa eşleştirmesi yapılmıştır.</p>
-    <button type="button" class="btn btn-primary btn-block" id="assignPopupClose">Tamam</button>
-  </div>
-</div>
-
-<div id="liveReservationInfoModal" class="live-reservation-modal hidden" role="dialog" aria-modal="true" aria-labelledby="liveReservationInfoTitle">
-  <div class="live-reservation-card">
-    <h3 id="liveReservationInfoTitle">Rezervasyon bilgisi</h3>
-    <div class="lr-sub" id="liveReservationInfoSubtitle"></div>
-    <div class="lr-grid" id="liveReservationInfoGrid"></div>
-    <div class="lr-note hidden" id="liveReservationInfoNote"></div>
-    <div class="lr-actions">
-      <button type="button" class="btn btn-outline" id="liveReservationInfoClose">Kapat</button>
-      <button type="button" class="btn btn-primary" id="liveReservationInfoSelect">Bu masayı seç</button>
-    </div>
-  </div>
-</div>
 <script>
 const SUPABASE_URL = 'https://retdszkkqtxrcrbqqphw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_w4DOGO1aaL04vHlxwXd4gA_NjGMU7bq';
@@ -973,18 +694,6 @@ function toast(message){
   document.body.appendChild(d);
   setTimeout(()=>d.remove(),4500);
 }
-function showAssignPopup(message){
-  const el=$('assignPopupModal');
-  if(!el)return;
-  $('assignPopupText').textContent=message||'Masa eşleştirmesi yapılmıştır.';
-  el.classList.remove('hidden');
-}
-function closeAssignPopup(){
-  const el=$('assignPopupModal');
-  if(el)el.classList.add('hidden');
-}
-$('assignPopupClose').onclick=closeAssignPopup;
-$('assignPopupModal').addEventListener('click',e=>{if(e.target===$('assignPopupModal'))closeAssignPopup();});
 function beep(){
   try{
     const c=new (window.AudioContext||window.webkitAudioContext)();
@@ -1129,7 +838,7 @@ function childSummary(note){
 }
 
 function go(v){
-  ['Login','Home','List','Form','Report','Archive','Quota','Live'].forEach(n=>{
+  ['Login','Home','List','Form','Report','Archive','Quota'].forEach(n=>{
     $('v'+n).classList.toggle('hidden',n.toLowerCase()!==v);
   });
   $('logout').classList.toggle('hidden',v==='login');
@@ -1142,7 +851,6 @@ function go(v){
   if(v==='report')drawReport();
   if(v==='archive')loadArchive();
   if(v==='quota')loadQuota();
-  if(v==='live')loadLiveData();
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');
@@ -1289,7 +997,6 @@ function setUser(u){
     sb.removeChannel(chan);
     chan=null;
   }
-  if(liveChan){sb.removeChannel(liveChan);liveChan=null;}
 
   if(!u){
     go('login');
@@ -1324,23 +1031,13 @@ function setUser(u){
     }
 
     if(!$('vList').classList.contains('hidden'))loadMonth();
-    if(!$('vLive').classList.contains('hidden'))loadLiveData();
     if(!$('vHome').classList.contains('hidden'))refreshHome();
     if(!$('vReport').classList.contains('hidden'))drawReport();
     if(!$('vArchive').classList.contains('hidden'))loadArchive();
 
   }).subscribe();
 
-  if(liveChan){sb.removeChannel(liveChan);liveChan=null;}
-  liveChan=sb.channel('ottoman-live-tables')
-    .on('postgres_changes',{event:'*',schema:'public',table:'restaurant_tables'},()=>{if(!$('vLive').classList.contains('hidden'))loadLiveData();})
-    .on('postgres_changes',{event:'*',schema:'public',table:'restaurant_table_positions'},()=>{if(!$('vLive').classList.contains('hidden'))loadLiveData();})
-    .on('postgres_changes',{event:'*',schema:'public',table:'reservation_tables'},()=>{if(!$('vLive').classList.contains('hidden'))loadLiveData();})
-    .on('postgres_changes',{event:'*',schema:'public',table:'reservation_table_allocations'},()=>{if(!$('vLive').classList.contains('hidden'))loadLiveData();})
-    .subscribe();
-
   go('home');
-  loadLiveData();
 }
 
 /* DATA */
@@ -1497,13 +1194,6 @@ function getFilteredRows(){
   );
 }
 
-function liveTableLabel(reservationId){
-  if(!liveLoaded)return 'Yükleniyor';
-  const ids=liveAssignments.filter(a=>a.reservation_id===reservationId).map(a=>a.table_id);
-  const names=liveTables.filter(t=>ids.includes(t.id)).map(t=>t.name);
-  return names.length?names.join(' + '):'Eşleştirilmedi';
-}
-
 function cardHTML(r){
   const status=r.status||'confirmed';
   const phone=String(r.phone||'').replace(/[^\d+]/g,'');
@@ -1529,7 +1219,6 @@ function cardHTML(r){
     </div>
 
     ${note?`<div class="res-note">📝 ${esc(note)}</div>`:''}
-    <div class="res-meta">Masa: <strong>${esc(liveTableLabel(r.id))}</strong></div>
 
     <div class="res-actions">
       <select class="${statusClass(status)}" data-status-id="${r.id}">
@@ -1542,7 +1231,6 @@ function cardHTML(r){
         </svg>
       </button>`:''}
 
-      <button class="btn btn-small btn-outline" data-assign-res="${r.id}">Masa Eşleştir</button>
       <button class="btn btn-small btn-outline" data-edit="${r.id}">Düzenle</button>
       <button class="btn btn-small btn-danger" data-delete="${r.id}">Sil</button>
     </div>
@@ -1550,7 +1238,6 @@ function cardHTML(r){
 }
 
 function attachCardEvents(container){
-  container.querySelectorAll('[data-assign-res]').forEach(button=>{button.onclick=()=>openLiveAssignment(button.dataset.assignRes);});
   container.querySelectorAll('[data-status-id]').forEach(select=>{
     select.onchange=async()=>{
       const newStatus=select.value;
@@ -1641,7 +1328,6 @@ function drawDay(){
 
   $('totalReservations').textContent=filtered.length;
   $('totalPax').textContent=paxOf(filtered);
-  updateListAssignmentSummary(filtered);
 
   attachCardEvents($('items'));
 }
@@ -1663,7 +1349,6 @@ $('addForDay').onclick=()=>{
   go('form');
   $('fDate').value=selDate;
 };
-
 
 /* SİLİNEN VE İPTAL EDİLEN KAYITLAR */
 function formatArchiveStamp(value){
@@ -2093,303 +1778,6 @@ $('exportReport').onclick=async()=>{
   );
 };
 
-
-/* CANLI GORUNUM / SUPABASE MASA MODULU */
-const LIVE_PHOTOS={a1:'./assets/aci-1.jpeg',a2:'./assets/aci-2.jpeg',a3:'./assets/aci-3.jpeg',a4:'./assets/aci-4.jpeg'};
-const LIVE_VIEW_LABELS={a1:'Açı 1',a2:'Açı 2',a3:'Açı 3',a4:'Açı 4'};
-let liveChan=null,liveTables=[],livePositions=[],liveAssignments=[],liveAllocations=[],liveReservations=[],liveView='a1',liveSelected=null,liveSetupMode=false,liveDragging=null,liveZoom=1,livePan={x:0,y:0},livePanStart=null,liveLoaded=false;
-let liveCurrentReservation=null;
-let livePendingAllocations={};
-function liveEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function liveDate(){return $('liveDate')?.value||selDate||todayStr();}
-function liveActive(r){return (r.status||'confirmed')!=='cancelled'&&!r.deleted_at;}
-async function loadLiveData(){
-  if(!user)return;
-  if(!$('liveDate').value)$('liveDate').value=selDate||todayStr();
-  $('liveSetupStatus').textContent='Masa planı yükleniyor...';
-  const [t,p,a,rr]=await Promise.all([
-    sb.from('restaurant_tables').select('*').order('name'),
-    sb.from('restaurant_table_positions').select('*'),
-    sb.from('reservation_tables').select('*'),
-    sb.from('reservations').select('*').eq('res_date',$('liveDate').value||todayStr()).order('res_time')
-  ]);
-  const err=t.error||p.error||a.error||rr.error;
-  if(err){$('liveSetupStatus').textContent='Masa modülü henüz hazır değil. Supabase SQL kurulumunu uygulayın. Ayrıntı: '+err.message;return;}
-  liveTables=t.data||[];livePositions=p.data||[];liveAssignments=a.data||[];liveReservations=rr.data||[];
-  const allocResult=await sb.from('reservation_table_allocations').select('*');
-  liveAllocations=allocResult.error?[]:(allocResult.data||[]);liveLoaded=true;
-  renderLive();
-}
-function livePos(tableId,view){return livePositions.find(p=>p.table_id===tableId&&p.view_key===view);}
-function liveAssignedTo(tableId){
-  const ids=liveAssignments.filter(a=>a.table_id===tableId).map(a=>a.reservation_id);
-  return liveReservations.filter(r=>ids.includes(r.id)&&liveActive(r));
-}
-function liveSavedPax(reservationId,tableId){
-  const row=liveAllocations.find(a=>a.reservation_id===reservationId&&a.table_id===tableId);
-  return row?Number(row.assigned_pax)||0:null;
-}
-function liveAutoAllocation(reservation,tableIds){
-  let remaining=Number(reservation?.guests)||0;const out={};
-  tableIds.forEach(id=>{const t=liveTables.find(x=>x.id===id);const cap=Number(t?.capacity)||0;const n=Math.max(0,Math.min(cap,remaining));out[id]=n;remaining-=n;});
-  return out;
-}
-function liveAllocationTotal(map){return Object.values(map||{}).reduce((n,v)=>n+(Number(v)||0),0);}
-function liveRefreshPendingAllocation(){
-  const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r){livePendingAllocations={};return;}
-  const ids=livePendingTableIds||[];const saved=liveAllocations.filter(a=>a.reservation_id===r.id&&ids.includes(a.table_id));
-  const savedMap={};saved.forEach(a=>savedMap[a.table_id]=Number(a.assigned_pax)||0);
-  const savedTotal=liveAllocationTotal(savedMap);
-  const expected=Math.min(Number(r.guests)||0,ids.reduce((n,id)=>n+(Number(liveTables.find(t=>t.id===id)?.capacity)||0),0));
-  livePendingAllocations=(saved.length===ids.length&&savedTotal===expected)?savedMap:liveAutoAllocation(r,ids);
-}
-function renderLiveAllocationEditor(){
-  const panel=$('liveAllocationPanel');if(!panel)return;
-  const r=liveReservations.find(x=>x.id===liveCurrentReservation);const ids=livePendingTableIds||[];
-  if(!r||!ids.length){panel.innerHTML='<div class="empty">Kişi dağılımını görmek için rezervasyon seçip fotoğraf üzerinden masa seçin.</div>';return;}
-  const capTotal=ids.reduce((n,id)=>n+(Number(liveTables.find(t=>t.id===id)?.capacity)||0),0);
-  const resGuests=Number(r.guests)||0;
-  const assigned=liveAllocationTotal(livePendingAllocations);
-  const emptySeats=Math.max(0,capTotal-assigned);
-  const showEmptySeats=emptySeats>0&&resGuests!==capTotal;
-  panel.innerHTML='<b style="font-size:12px">Masalara kişi dağılımı</b>'+ids.map(id=>{const t=liveTables.find(x=>x.id===id);const cap=Number(t?.capacity)||0;const pax=Number(livePendingAllocations[id])||0;const tableEmpty=Math.max(0,cap-pax);const tableEmptyText=tableEmpty>0&&resGuests!==capTotal?` · Boş ${tableEmpty}`:'';return `<div class="live-allocation-row"><span><b>${liveEsc(t?.name||'Masa')}</b><small>Kapasite ${cap}${tableEmptyText}</small></span><input type="number" min="0" max="${cap}" step="1" value="${pax}" data-alloc-table="${id}" aria-label="${liveEsc(t?.name||'Masa')} kişi sayısı"><span>${pax}/${cap} PAX</span></div>`;}).join('')+`<div class="live-allocation-total">Dağıtılan: ${assigned} / ${resGuests} kişi · Toplam kapasite: ${capTotal}${showEmptySeats?` · Boş koltuk: ${emptySeats}`:''}${capTotal<resGuests?` · Açık: ${resGuests-capTotal}`:''}</div>`;
-  panel.querySelectorAll('[data-alloc-table]').forEach(input=>input.addEventListener('change',()=>{
-    const id=input.dataset.allocTable;const t=liveTables.find(x=>x.id===id);let value=Math.max(0,Math.min(Number(t?.capacity)||0,Math.floor(Number(input.value)||0)));
-    const other=Object.entries(livePendingAllocations).filter(([k])=>k!==id).reduce((n,[,v])=>n+(Number(v)||0),0);
-    const maxForThis=Math.max(0,Math.min(Number(t?.capacity)||0,(Number(r.guests)||0)-other));value=Math.min(value,maxForThis);livePendingAllocations[id]=value;renderLiveAllocationEditor();
-  }));
-}
-function renderLive(){
-  if(!$('livePhoto'))return;
-  $('livePhoto').src=LIVE_PHOTOS[liveView];
-  document.querySelectorAll('[data-live-view]').forEach(b=>b.classList.toggle('active',b.dataset.liveView===liveView));
-  $('liveAddTable').classList.toggle('hidden',!liveSetupMode);
-  $('liveSetupToggle').textContent=liveSetupMode?'Günlük görünüme dön':'Masa planını düzenle';
-  $('liveDateTools').classList.toggle('hidden',liveSetupMode);
-  $('liveSetupPanel').classList.toggle('hidden',!liveSetupMode);
-  $('liveAssignPanel').classList.toggle('hidden',liveSetupMode);
-  const zoomTransform=`translate(${livePan.x}px,${livePan.y}px) scale(${liveZoom})`;
-  $('livePhoto').style.transform=zoomTransform;
-  $('livePhoto').style.transformOrigin='center center';
-  $('liveMarkers').style.transform=zoomTransform;
-  $('liveMarkers').style.transformOrigin='center center';
-  $('liveStageWrap').style.overflow=liveZoom>1?'hidden':'hidden';
-  $('panZoom').classList.remove('hidden');
-  $('zoomLabel').textContent=Math.round(liveZoom*100)+'%';
-  $('liveMarkers').innerHTML='';
-  liveTables.forEach(t=>{
-    const p=livePos(t.id,liveView);if(!p)return;
-    const assigned=liveAssignedTo(t.id);
-    let used=0;let occupancyLabel='';
-    if(liveCurrentReservation){
-      const selectedRes=liveReservations.find(r=>r.id===liveCurrentReservation);
-      if(selectedRes&&assigned.some(r=>r.id===selectedRes.id)){
-        const saved=liveSavedPax(selectedRes.id,t.id);
-        const linkedIds=liveAssignments.filter(a=>a.reservation_id===selectedRes.id).map(a=>a.table_id).sort((a,b)=>String(liveTables.find(x=>x.id===a)?.name||'').localeCompare(String(liveTables.find(x=>x.id===b)?.name||'')));
-        const auto=liveAutoAllocation(selectedRes,linkedIds);
-        used=livePendingTableIds.includes(t.id)?(Number(livePendingAllocations[t.id])||0):(saved===null?(Number(auto[t.id])||0):saved);
-        const freeSeats=Math.max(0,Number(t.capacity)-used);
-        const matchesRes=linkedIds.length===1&&(Number(selectedRes.guests)||0)===Number(t.capacity);
-        occupancyLabel=freeSeats>0&&!matchesRes?`${used}/${Number(t.capacity)} · ${freeSeats} boş`:`${used}/${Number(t.capacity)} PAX`;
-      }
-    }
-    const state=occupancyLabel?(used>=Number(t.capacity)?'full':used>0?'partial':''):'';
-    const b=document.createElement('button');b.type='button';b.className='live-marker '+state+(assigned.length?' assigned':'')+(liveSelected===t.id?' selected':'');
-    b.style.left=p.x+'%';b.style.top=p.y+'%';b.dataset.tableId=t.id;
-    const guestNames=assigned.map(r=>liveEsc((r.first_name||'')+' '+(r.last_name||''))).filter(Boolean).join(', ');
-    b.innerHTML=`<span class="live-marker-name">${liveEsc(t.name)}</span><small>${occupancyLabel?occupancyLabel:`${Number(t.capacity)} PAX`}</small>`+(guestNames?`<small class="live-marker-guests">${guestNames}</small>`:'');
-    b.title=`${t.name} · ${t.capacity} PAX`+(occupancyLabel?' · '+occupancyLabel:assigned.length?` · ${assigned.length} rezervasyon`:' · Boş masa')+(assigned.length?' · '+assigned.map(r=>r.first_name+' '+r.last_name).join(', '):'');
-    $('liveMarkers').appendChild(b);
-  });
-  renderLiveTableList();renderLiveReservationOptions();renderLiveAllocationEditor();updateLiveSummary();
-  $('liveNoSelection').classList.toggle('hidden',!!liveSelected);
-  $('liveEditor').classList.toggle('hidden',!liveSelected);
-  if(liveSelected){const t=liveTables.find(x=>x.id===liveSelected);if(t){$('liveTableName').value=t.name;$('liveTablePax').value=String(t.capacity);$('liveTarget').value=liveView;}}
-}
-function renderLiveTableList(){
-  const visible=liveTables.filter(t=>livePos(t.id,liveView));
-  $('liveTableList').innerHTML=visible.length?'<b style="font-size:12px">Bu görünümdeki masalar</b>'+visible.map(t=>`<div class="live-table-row"><span>${liveEsc(t.name)}</span><span class="live-pill">${Number(t.capacity)} PAX</span></div>`).join(''):'<div class="empty">Bu görünümde henüz masa yok.</div>';
-}
-function renderLiveReservationOptions(){
-  const current=$('liveReservationSelect').value;
-  const list=liveReservations.filter(r=>liveActive(r)).sort((a,b)=>hhmm(a.res_time).localeCompare(hhmm(b.res_time)));
-  $('liveReservationSelect').innerHTML='<option value="">Rezervasyon seçin</option>'+list.map(r=>`<option value="${r.id}">${liveEsc(hhmm(r.res_time))} · ${liveEsc(r.first_name)} ${liveEsc(r.last_name)} · ${Number(r.guests)||0} PAX</option>`).join('');
-  if(current&&list.some(r=>r.id===current))$('liveReservationSelect').value=current;
-  liveCurrentReservation=$('liveReservationSelect').value||null;
-  updateLiveAssignmentInfo();
-}
-function updateLiveAssignmentInfo(){
-  const r=liveReservations.find(x=>x.id===liveCurrentReservation);
-  if(!r){$('liveAssignInfo').textContent='Henüz rezervasyon seçilmedi.';return;}
-  const ids=liveAssignments.filter(a=>a.reservation_id===r.id).map(a=>a.table_id).sort((a,b)=>String(liveTables.find(x=>x.id===a)?.name||'').localeCompare(String(liveTables.find(x=>x.id===b)?.name||'')));
-  const names=liveTables.filter(t=>ids.includes(t.id)).map(t=>t.name);
-  $('liveAssignInfo').textContent=`${r.first_name} ${r.last_name} · ${r.guests} PAX · ${hhmm(r.res_time)} | Mevcut masalar: ${names.join(', ')||'Eşleştirilmemiş'}. Masaları fotoğraf üzerinden seçin.`;
-  if(!livePendingTableIds.length)livePendingTableIds=ids;
-  if(!Object.keys(livePendingAllocations).length)liveRefreshPendingAllocation();
-  document.querySelectorAll('.live-marker').forEach(b=>b.classList.toggle('selected',livePendingTableIds.includes(b.dataset.tableId)));
-  renderLiveAllocationEditor();
-}
-function updateLiveSummary(){
-  const list=liveReservations.filter(r=>liveActive(r));
-  const assignedIds=new Set(liveAssignments.map(a=>a.reservation_id));
-  $('liveResCount').textContent=list.length;
-  $('liveUnassigned').textContent=list.filter(r=>!assignedIds.has(r.id)).length;
-}
-function updateListAssignmentSummary(filtered){
-  if(!liveLoaded){$('assignmentSummary').textContent='Masa eşleştirme özeti, Canlı Görünüm ilk açıldığında yüklenir.';return;}
-  const activeRows=filtered.filter(liveActive);const ids=new Set(liveAssignments.map(a=>a.reservation_id));
-  const assigned=activeRows.filter(r=>ids.has(r.id)).length;
-  $('assignmentSummary').textContent=`Masa eşleştirmesi: ${assigned} eşleştirilmiş · ${activeRows.length-assigned} eşleştirilmemiş (rezervasyon adedi)`;
-}
-function liveSelectTable(id){
-  liveSelected=id;
-  if(liveSetupMode){renderLive();return;}
-  if(!liveCurrentReservation){toast('Önce eşleştirilecek rezervasyonu seçin.');return;}
-  const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;
-  const selectedIds=livePendingTableIds.slice();
-  const existing=selectedIds.includes(id);
-  const next=existing?selectedIds.filter(x=>x!==id):[...selectedIds,id];
-  const pax=next.reduce((n,tid)=>n+(Number(liveTables.find(t=>t.id===tid)?.capacity)||0),0);
-  const shortage=(Number(r.guests)||0)-pax;
-  const extra=pax-(Number(r.guests)||0);
-  $('liveAssignInfo').textContent=`${r.first_name} ${r.last_name} · ${r.guests} PAX | Seçilen masa kapasitesi: ${pax} PAX. `+(shortage>0?`${shortage} kişilik kapasite açığı var.`:extra>0?`${extra} kişilik boş kapasite kalıyor.`:'Kapasite tam karşılanıyor.');
-  if(shortage>0)$('liveAssignInfo').style.color='#b8751c';else $('liveAssignInfo').style.color='';
-  livePendingTableIds=next;livePendingAllocations=liveAutoAllocation(r,next);document.querySelectorAll('.live-marker').forEach(b=>b.classList.toggle('selected',next.includes(b.dataset.tableId)));
-  renderLiveAllocationEditor();
-}
-let livePendingTableIds=[];
-async function saveLiveAssignment(isClear=false){
-  const r=liveReservations.find(x=>x.id===liveCurrentReservation);
-  if(!r){toast('Önce rezervasyon seçin.');return;}
-  const ids=isClear?[]:livePendingTableIds.slice();
-  if(!isClear&&!ids.length){toast('Lütfen en az bir masa seçin.');return;}
-  const capacity=ids.reduce((n,id)=>n+(Number(liveTables.find(t=>t.id===id)?.capacity)||0),0);
-  if(!isClear&&ids.length&&capacity<Number(r.guests||0)&&!confirm(`Seçilen masaların toplam kapasitesi ${capacity} PAX, rezervasyon ${r.guests} PAX. Kapasite açığına rağmen eşleştirme yapılsın mı?`))return;
-  const allocationTotal=isClear?0:liveAllocationTotal(livePendingAllocations);
-  const required=isClear?0:Math.min(Number(r.guests)||0,capacity);
-  if(!isClear&&allocationTotal!==required){toast(`Dağıtılan kişi sayısı ${allocationTotal}. ${required} kişi dağıtılmalı. Otomatik dağıtımı kullanabilirsiniz.`);return;}
-  const allocationRows=isClear?[]:ids.map(id=>({table_id:id,assigned_pax:Number(livePendingAllocations[id])||0}));
-  const {error}=await sb.rpc('replace_reservation_table_allocations',{p_reservation_id:r.id,p_allocations:allocationRows});
-  if(error){toast('Masa eşleştirmesi kaydedilemedi: '+error.message);return;}
-  const [{data:links,error:readError},{data:allocs,error:allocError}]=await Promise.all([sb.from('reservation_tables').select('*'),sb.from('reservation_table_allocations').select('*')]);
-  if(!readError)liveAssignments=links||[];if(!allocError)liveAllocations=allocs||[];
-  livePendingTableIds=ids;
-  if(isClear)livePendingAllocations={};
-  renderLive();
-  showAssignPopup(isClear?'Masa eşleştirmesi kaldırılmıştır.':'Masa eşleştirmesi yapılmıştır.');
-  if(!$('vList').classList.contains('hidden'))drawDay();
-}
-async function openLiveAssignment(resId){
-  go('live');
-  await loadLiveData();
-  liveSetupMode=false;
-  $('liveDate').value=rows.find(r=>r.id===resId)?.res_date||selDate||todayStr();
-  await loadLiveData();
-  $('liveReservationSelect').value=resId;liveCurrentReservation=resId;
-  livePendingTableIds=liveAssignments.filter(a=>a.reservation_id===resId).map(a=>a.table_id);
-  liveRefreshPendingAllocation();renderLive();updateLiveAssignmentInfo();
-}
-async function liveCreateTable(){
-  const n=liveTables.length+1;
-  const {data,error}=await sb.from('restaurant_tables').insert({name:'M '+String(n).padStart(2,'0'),capacity:4}).select().single();
-  if(error){toast('Masa oluşturulamadı: '+error.message);return;}
-  const {error:pe}=await sb.from('restaurant_table_positions').insert({table_id:data.id,view_key:liveView,x:50,y:50});
-  if(pe){toast('Masa konumu kaydedilemedi: '+pe.message);return;}
-  await loadLiveData();liveSelected=data.id;liveSetupMode=true;renderLive();
-}
-async function saveLiveTable(){
-  if(!liveSelected)return;const name=$('liveTableName').value.trim();const capacity=Number($('liveTablePax').value);
-  if(!name||!capacity){toast('Masa adı ve kapasite gerekli.');return;}
-  const {error}=await sb.from('restaurant_tables').update({name,capacity}).eq('id',liveSelected);
-  if(error){toast('Masa bilgisi kaydedilemedi: '+error.message);return;}await loadLiveData();liveSelected=liveSelected;toast('Masa bilgileri tüm görünümlerde güncellendi.');
-}
-async function deleteLiveTable(){
-  if(!liveSelected||!confirm('Bu fiziksel masayı bütün görünümlerden silmek istiyor musunuz? Mevcut rezervasyon eşleştirmeleri de kaldırılır.'))return;
-  const id=liveSelected;const {error}=await sb.from('restaurant_tables').delete().eq('id',id);
-  if(error){toast('Masa silinemedi: '+error.message);return;}liveSelected=null;await loadLiveData();toast('Masa silindi.');
-}
-function liveApplyZoom(){liveZoom=Math.max(1,Math.min(4,liveZoom));const tr=`translate(${livePan.x}px,${livePan.y}px) scale(${liveZoom})`;$('livePhoto').style.transform=tr;$('liveMarkers').style.transform=tr;$('zoomLabel').textContent=Math.round(liveZoom*100)+'%';}
-function liveSetZoom(v){liveZoom=Math.max(1,Math.min(4,v));if(liveZoom===1)livePan={x:0,y:0};liveApplyZoom();}
-$('liveTabs').addEventListener('click',e=>{const b=e.target.closest('[data-live-view]');if(!b)return;liveView=b.dataset.liveView;liveSelected=null;liveZoom=1;livePan={x:0,y:0};renderLive();});
-$('liveFullControls').addEventListener('click',e=>{const b=e.target.closest('[data-live-view]');if(!b)return;liveView=b.dataset.liveView;liveSelected=null;liveZoom=1;livePan={x:0,y:0};renderLive();});
-$('liveAddTable').onclick=liveCreateTable;
-$('liveSetupToggle').onclick=()=>{liveSetupMode=!liveSetupMode;liveSelected=null;livePendingTableIds=[];renderLive();};
-$('liveSaveTable').onclick=saveLiveTable;$('liveDeleteTable').onclick=deleteLiveTable;
-$('liveReservationSelect').onchange=()=>{liveCurrentReservation=$('liveReservationSelect').value;livePendingTableIds=liveAssignments.filter(a=>a.reservation_id===liveCurrentReservation).map(a=>a.table_id);liveRefreshPendingAllocation();updateLiveAssignmentInfo();renderLiveTableList();renderLiveAllocationEditor();};
-$('liveSaveAssignment').onclick=()=>saveLiveAssignment(false);
-$('liveAutoAllocate').onclick=()=>{const r=liveReservations.find(x=>x.id===liveCurrentReservation);if(!r)return;livePendingAllocations=liveAutoAllocation(r,livePendingTableIds);renderLiveAllocationEditor();};
-$('liveClearAssignment').onclick=()=>saveLiveAssignment(true);
-$('liveDate').onchange=async()=>{livePendingTableIds=[];livePendingAllocations={};await loadLiveData();};
-function liveCloseReservationInfo(){ $('liveReservationInfoModal').classList.add('hidden'); }
-function liveOpenReservationInfo(tableId){
-  const table=liveTables.find(t=>t.id===tableId);if(!table)return;
-  const linked=liveAssignedTo(tableId);
-  if(!linked.length)return;
-  const reservation=linked[0];
-  const allTableIds=liveAssignments.filter(a=>a.reservation_id===reservation.id).map(a=>a.table_id);
-  const tableNames=liveTables.filter(t=>allTableIds.includes(t.id)).map(t=>t.name).join(', ')||'—';
-  const allocation=liveSavedPax(reservation.id,tableId);
-  const category=reservation.category==='casino'?'Casino':'Otel';
-  const items=[
-    ['Misafir',`${reservation.first_name||''} ${reservation.last_name||''}`.trim()||'—'],
-    ['Tarih',reservation.res_date||'—'],
-    ['Saat',hhmm(reservation.res_time)||'—'],
-    ['Kişi sayısı',`${Number(reservation.guests)||0} PAX`],
-    ['Telefon',reservation.phone||'—'],
-    ['Rezervasyon türü',category],
-    ['İşlemi yapan',reservation.taken_by||'—'],
-    ['Bu masaya dağıtılan',allocation===null?'—':`${allocation} PAX`],
-    ['Eşleştirilen masalar',tableNames]
-  ];
-  $('liveReservationInfoSubtitle').textContent=`${table.name} · ${Number(table.capacity)||0} kişilik masa`;
-  $('liveReservationInfoGrid').innerHTML=items.map(([label,value])=>`<div class="lr-item"><small>${liveEsc(label)}</small><b>${liveEsc(value)}</b></div>`).join('');
-  const note=$('liveReservationInfoNote');
-  if(reservation.note){note.textContent='Not: '+reservation.note;note.classList.remove('hidden');}else{note.textContent='';note.classList.add('hidden');}
-  $('liveReservationInfoSelect').onclick=()=>{liveCloseReservationInfo();liveSelectTable(tableId);};
-  $('liveReservationInfoModal').classList.remove('hidden');
-}
-$('liveReservationInfoClose').onclick=liveCloseReservationInfo;
-$('liveReservationInfoModal').addEventListener('click',e=>{if(e.target===$('liveReservationInfoModal'))liveCloseReservationInfo();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAssignPopup();liveCloseReservationInfo();}});
-$('liveMarkers').addEventListener('click',e=>{const b=e.target.closest('[data-table-id]');if(!b)return;const id=b.dataset.tableId;const assigned=liveAssignedTo(id);if(!liveSetupMode&&assigned.length){liveOpenReservationInfo(id);return;}liveSelectTable(id);});
-$('liveMarkers').addEventListener('pointerdown',e=>{
-  const b=e.target.closest('[data-table-id]');if(!b||!liveSetupMode)return;
-  const id=b.dataset.tableId;liveSelected=id;liveDragging={id,pointerId:e.pointerId};b.setPointerCapture(e.pointerId);e.preventDefault();
-});
-$('liveMarkers').addEventListener('pointermove',e=>{
-  if(!liveDragging||!liveSetupMode)return;const rect=$('liveStage').getBoundingClientRect();const localX=(e.clientX-rect.left-livePan.x)/liveZoom;const localY=(e.clientY-rect.top-livePan.y)/liveZoom;const x=Math.max(0,Math.min(100,localX/rect.width*100));const y=Math.max(0,Math.min(100,localY/rect.height*100));
-  const b=$('liveMarkers').querySelector(`[data-table-id="${liveDragging.id}"]`);if(b){b.style.left=x+'%';b.style.top=y+'%';b.dataset.x=x;b.dataset.y=y;}
-});
-$('liveMarkers').addEventListener('pointerup',async e=>{
-  if(!liveDragging)return;const id=liveDragging.id;liveDragging=null;const b=$('liveMarkers').querySelector(`[data-table-id="${id}"]`);if(!b)return;
-  const x=Number(b.dataset.x??parseFloat(b.style.left));const y=Number(b.dataset.y??parseFloat(b.style.top));const p=livePos(id,liveView);
-  if(p){const {error}=await sb.from('restaurant_table_positions').update({x,y}).eq('id',p.id);if(error)toast('Masa konumu kaydedilemedi: '+error.message);else{const found=livePositions.find(q=>q.id===p.id);if(found){found.x=x;found.y=y;}}}
-  renderLive();
-});
-$('zoomIn').onclick=()=>liveSetZoom(liveZoom+.25);$('zoomOut').onclick=()=>liveSetZoom(liveZoom-.25);$('zoomReset').onclick=()=>liveSetZoom(1);
-const livePointers=new Map();let livePinchStart=0,livePinchZoom=1,livePanPointer=null;
-$('liveStageWrap').addEventListener('wheel',e=>{if(liveZoom<=1&&!$('liveStageWrap').classList.contains('is-fullscreen'))return;e.preventDefault();liveSetZoom(liveZoom+(e.deltaY<0?.15:-.15));},{passive:false});
-$('liveStageWrap').addEventListener('pointerdown',e=>{
-  if(e.target.closest('.live-marker'))return;
-  if(liveZoom<=1&&!$('liveStageWrap').classList.contains('is-fullscreen'))return;
-  livePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  try{$('liveStageWrap').setPointerCapture(e.pointerId);}catch{}
-  if(livePointers.size===2){const pts=[...livePointers.values()];livePinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);livePinchZoom=liveZoom;livePanPointer=null;}
-  else if(livePointers.size===1&&liveZoom>1){livePanPointer={x:e.clientX-livePan.x,y:e.clientY-livePan.y};}
-});
-$('liveStageWrap').addEventListener('pointermove',e=>{
-  if(!livePointers.has(e.pointerId))return;
-  livePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(livePointers.size>=2){const pts=[...livePointers.values()];const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(livePinchStart>0)liveSetZoom(livePinchZoom*d/livePinchStart);}
-  else if(livePanPointer&&liveZoom>1){livePan={x:e.clientX-livePanPointer.x,y:e.clientY-livePanPointer.y};liveApplyZoom();}
-});
-function livePointerEnd(e){livePointers.delete(e.pointerId);if(livePointers.size<2)livePinchStart=0;if(livePointers.size===0){livePanPointer=null;}else if(livePointers.size===1&&liveZoom>1){const p=[...livePointers.values()][0];livePanPointer={x:p.x-livePan.x,y:p.y-livePan.y};}}
-$('liveStageWrap').addEventListener('pointerup',livePointerEnd);$('liveStageWrap').addEventListener('pointercancel',livePointerEnd);
-function liveToggleFullscreen(force){const on=force??!$('liveStageWrap').classList.contains('is-fullscreen');$('liveStageWrap').classList.toggle('is-fullscreen',on);$('liveFullscreenClose').style.display=on?'block':'none';$('liveFullscreen').textContent=on?'⤢ Küçült':'⛶ Büyüt';if(!on){liveSetZoom(1);}}
-$('liveFullscreen').onclick=()=>liveToggleFullscreen();$('liveFullscreenClose').onclick=()=>liveToggleFullscreen(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('liveStageWrap').classList.contains('is-fullscreen'))liveToggleFullscreen(false);});
-$('liveStageWrap').addEventListener('click',e=>{if(e.target.closest('.live-marker,button'))return;if(!liveSetupMode)liveToggleFullscreen(true);});
-
 /* START */
 selDate=todayStr();
 
@@ -2407,3 +1795,6 @@ showInitial();
 </script>
 </body>
 </html>
+```[cite: 2]
+
+`sw.js` için ek bir değişiklik gerekmiyor; `sw.js yedek ottoman.txt` dosyasındaki sürümü doğrudan `sw.js` olarak kullanabilirsin[cite: 3]. İstersen başka bir detay veya düzenleme üzerinde de devam edebiliriz.
